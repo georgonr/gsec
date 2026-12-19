@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GSEC (R-2612, L2-12): timeline texts of eu.geopot.gsec.no_forward (wording from iOS GsecOrganize). -->
+<resources>
+    <string name="gsec_state_no_forward_on">%1$s turned off forwarding and saving of messages</string>
+    <string name="gsec_state_no_forward_off">%1$s allowed forwarding and saving of messages</string>
+    <string name="gsec_nf_blocked">Not allowed in this chat.</string>
+</resources>

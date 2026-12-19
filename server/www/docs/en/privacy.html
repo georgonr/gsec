@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · gSec</title>
+<meta name="description" content="What gSec encrypts between devices, what the server sees, who gets which data and what gSec does not do.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/docs/en/privacy">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="Privacy · gSec">
+<meta property="og:description" content="What gSec encrypts between devices, what the server sees, who gets which data and what gSec does not do.">
+<meta property="og:url" content="https://geopot.eu/docs/en/privacy">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-en.png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc docs">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-crumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a> <span aria-hidden="true">›</span> <span>Privacy</span></nav>
+<main>
+<h1>Privacy</h1>
+<p class="meta">What gSec encrypts between devices, what the server sees, who gets which data and what gSec does not do.</p>
+<p>gSec encrypts the content of your chats between devices and runs on its own server in the EU. The server does see metadata, though – gSec is not an anonymous service. This page sums it up; the binding text is the <a href="/privacy">Privacy Policy</a>.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul><li><strong>End-to-end encryption</strong> (only the participants' devices have the keys): messages, replies, edits, files, pictures, videos, voice and round video messages in direct chats and private groups, in channels created in gSec and in community groups and channels, welcome messages and calls.</li><li><strong>Encryption in transit</strong> (TLS) for all communication with the server.</li><li><strong>Key backup</strong> (if you turn it on): the server stores your keys encrypted with a recovery key that only you have.</li></ul>
+<h2 id="where-to-find-it">Where to find it</h2>
+<ul><li>Whether a chat is encrypted is shown in its details (lock icon, encryption status).</li><li><strong>Settings → Encryption:</strong> key backup and the recovery key.</li><li>A chat's privacy settings (disappearing messages, screen protection, forwarding ban) are in the chat details.</li><li>Policy: <a href="/privacy">geopot.eu/privacy</a>, terms: <a href="/terms">geopot.eu/terms</a>.</li></ul>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<ul><li>New private chats and groups are encrypted automatically; there is nothing to turn on. Encryption cannot be turned off in a room.</li><li><strong>Disappearing messages</strong> (5 minutes, 1 hour, 1 day, 1 week): the server deletes messages when the time is up.</li><li><strong>Screen protection:</strong> Android blocks screenshots, iPhone hides the content while recording and in the app switcher, the desktop app blocks screenshots of the window; if a screenshot still succeeds, the others get a notice with the name. The web only shows a notice.</li><li><strong>Forwarding and saving ban:</strong> gSec apps hide forwarding, copying and saving. Other Matrix apps ignore it, and it does not prevent screenshots.</li></ul>
+<h2 id="who-can-use-it">Who can use it</h2>
+<p>Encryption applies to everyone. Disappearing messages, screen protection and the forwarding ban are set by admins in groups, and by either person in a direct chat.</p>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table><thead><tr><th scope="col">Platform</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">iPhone</th><td>Encryption, key backup, screen protection (cover and notice), Face ID app lock.</td></tr><tr><th scope="row">Android</th><td>Encryption, key backup, screen protection (screenshots blocked), optional app lock with fingerprint or PIN.</td></tr><tr><th scope="row">Web</th><td>Encryption and key backup; screen protection only as a notice.</td></tr><tr><th scope="row">Desktop (Windows, macOS)</th><td>Encryption, key backup, screen protection (window screenshots blocked).</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li><strong>Public channels in the server's room directory</strong> are unencrypted by default, so that new members see the history and server search works; the creator can turn encryption on. A channel created in gSec with <strong>New channel</strong> is encrypted.</li><li><strong>Disappearing messages</strong> are deleted by the server and gSec apps stop showing them. They are not yet deleted from the local database of some apps, and attachments in encrypted chats stay on the server.</li><li>Screen protection cannot stop someone photographing the screen with another device.</li><li>Whoever received a message keeps it; deleting your account does not remove messages from the recipients.</li></ul>
+<h2 id="privacy-what-is-encrypted-and-what-the-server-sees">Privacy: what is encrypted and what the server sees</h2>
+<p><strong>The server sees:</strong></p>
+<ul><li>your account, account name, display name and profile picture;</li><li>which rooms you are in, who you talk to and when, from which IP address and on which device (IP and device type for at most 28 days);</li><li>the names, descriptions and pictures of rooms, groups, channels and communities, their members, invitations and permissions;</li><li>the size and time of encrypted messages, read receipts, typing and reactions;</li><li>for calls, who is connected and when (the LiveKit call server sees this too);</li><li>the content of unencrypted public channels.</li></ul>
+<p><strong>The server does not see</strong> the content of encrypted messages, attachments or calls. Nor does it see the custom names you give contacts or the content of Saved – both live in your encrypted private room. Folders sync through your account data, where the server sees their names, rules and room IDs, not messages.</p>
+<p><strong>Third parties:</strong></p>
+<ul><li><strong>Google (FCM), Apple (APNs)</strong> and the browser's push service deliver notifications; they get only the event and room IDs, never the text or the sender.</li><li><strong>hCaptcha</strong> protects sign-up from bots and processes your IP address and browser data during sign-up.</li><li><strong>Maps</strong> (OpenStreetMap) go through the gSec server; the map provider only sees the server's IP.</li></ul>
+<p><strong>What gSec does not do:</strong> no ads, analytics, tracking, crash reports or selling of data. Phone contacts are not uploaded. The member list cannot be browsed; people find you only by your exact account name.</p>
+<p><strong>Where the data is:</strong> a Hetzner server in a data centre in Helsinki (Finland, EU). Backups are encrypted. Operator: MACET, s.r.o., contact <a href="mailto:info@geopot.eu">info@geopot.eu</a>.</p>
+<nav class="doc-pager" aria-label="Topics"><a class="prev" href="/docs/en/install"><span>Previous</span>Installation and updates</a><a class="all" href="/docs/en/">All topics</a><a class="next" href="/docs/en/faq"><span>Next</span>FAQ</a></nav>
+</main>
+<footer class="doc-foot"><a href="/docs/en/">Documentation</a> · <a href="/support">Help & contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · © 2026 gSec</footer>
+</body>
+</html>

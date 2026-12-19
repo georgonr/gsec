@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- gSec (D111): landing page of shared gSec links https://geopot.eu/u/@user:geopot.eu and https://geopot.eu/r/<room>[/$event].
+     nginx serves this file for every /u/…, /r/… and (R-2701) /c/… path; assets/link.js reads the address, shows the user / room and
+     the buttons. No external resources, no cookies, no analytics. The Open Graph tags are the same for every link
+     (link previews must not reveal who or which room it is). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gSec — invitation to chat</title>
+<meta name="description" content="Open this link in gSec, a private messenger for messages and calls.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="gSec — invitation to chat">
+<meta property="og:description" content="Private messages and calls, encrypted between devices.">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-link.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="gSec">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="gSec — invitation to chat">
+<meta name="twitter:description" content="Private messages and calls, encrypted between devices.">
+<meta name="twitter:image" content="https://geopot.eu/assets/img/og-link.png">
+<meta name="twitter:image:alt" content="gSec">
+<link rel="preload" href="/assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=118">
+<script src="/assets/link.js?v=2702" defer></script>
+</head>
+<body class="min link">
+<main class="hero">
+<img class="logo" src="/assets/logo.svg" alt="gSec" width="64" height="64">
+<p class="kicker" id="kicker">Invitation to gSec</p>
+<h1 id="name">gSec</h1>
+<p class="lead mxid" id="mxid"></p>
+<p class="lead" id="desc" hidden></p>
+<p class="lead" id="lead">Open the link in the gSec app. If you don't have the app yet, download it.</p>
+<div class="cta" id="cta">
+<a class="btn primary" id="open" href="https://app.geopot.eu/">Open in gSec</a>
+<a class="btn ghost" id="ios" href="https://apps.apple.com/app/id6836805351">Download for iPhone</a>
+<a class="btn ghost" id="android" href="https://play.google.com/store/apps/details?id=eu.geopot.gsec">Get it on Google Play</a>
+<a class="btn ghost" id="apk" href="https://app.geopot.eu/download/#android">Android without Google Play (APK)</a>
+<a class="btn ghost" id="web" href="https://app.geopot.eu/">Open on the web</a>
+</div>
+<p class="plat" id="note">The link contains no messages. Conversations are encrypted between devices.</p>
+</main>
+<footer>by gSec<nav class="legal-links" aria-label="Legal"><a href="/privacy" id="privacy">Privacy</a><a href="/terms" id="terms">Terms</a></nav></footer>
+</body>
+</html>

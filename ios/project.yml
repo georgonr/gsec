@@ -1,0 +1,215 @@
+---
+name: ElementX
+attributes:
+  ORGANIZATIONNAME: Element
+  LastUpgradeCheck: "1620"
+  
+fileGroups:
+- project.yml
+- app.yml
+
+options:
+  groupSortPosition: bottom
+  createIntermediateGroups: true
+  # GSEC: gSec is English only (no other localizations in the app or its modules)
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: '18.5'
+    macOS: '14.5'
+  groupOrdering:
+  - order:
+    - ElementX
+    - NSE
+    - ShareExtension
+    - UnitTests
+    - PreviewTests
+    - UITests
+    - AccessibilityTests
+    - IntegrationTests
+    - Components
+    - Tools
+  - pattern: ElementX
+    order:
+    - Sources
+    - Resources
+    - SupportingFiles
+  - pattern: Sources
+    order:
+    - Application
+    - UserSession
+    - Services
+    - FlowCoordinators
+    - Screens
+    - Other
+    - UITests
+    - AccessibilityTests
+  fileTypes:
+    icon:
+      file: true # https://github.com/yonaskolb/XcodeGen/issues/1556
+  postGenCommand: cd Tools/XcodeGen && sh postGenCommand.sh
+
+settings:
+  CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: true
+  ENABLE_BITCODE: false
+  APP_NAME: ElementX
+  KEYCHAIN_ACCESS_GROUP_IDENTIFIER: "$(DEVELOPMENT_TEAM).$(BASE_BUNDLE_IDENTIFIER)"
+  MARKETING_VERSION: 27.01.0
+  CURRENT_PROJECT_VERSION: 1
+  GSEC_BUILD_DATE: dev
+  SUPPORTS_MACCATALYST: false
+  ARCHS: arm64
+
+include:
+- path: app.yml
+- path: ElementX/SupportingFiles/target.yml
+- path: NSE/SupportingFiles/target.yml
+- path: ShareExtension/SupportingFiles/target.yml
+- path: UnitTests/SupportingFiles/target.yml
+- path: PreviewTests/SupportingFiles/target.yml
+- path: UITests/SupportingFiles/target.yml
+- path: IntegrationTests/SupportingFiles/target.yml
+- path: AccessibilityTests/SupportingFiles/target.yml
+- path: Components/MapLibre/MapLibreInterface/SupportingFiles/target.yml
+- path: Components/MapLibre/MapLibreShim/SupportingFiles/target.yml
+- path: Components/SDKMocks/SupportingFiles/target.yml
+# - path: MyAppVariant/override.yml
+
+packages:
+  # Element/Matrix dependencies
+  MatrixRustSDK:
+    url: https://github.com/element-hq/matrix-rust-components-swift
+    exactVersion: 26.11.05
+    # path: ../matrix-rust-sdk
+  Compound:
+    path: compound-ios
+  BuildExtensions:
+    path: Components/BuildExtensions
+  # GSEC (LORA-CORE): LoRa over gSecCore (MeshCore companion protocol, BLE) — logic + UI, tested with `swift test`
+  GSecCore:
+    path: Components/GSecCore
+  # GSEC (D111): gsec links (https://geopot.eu/u/…, /r/…) — builder and parser, tested with `swift test`
+  GsecLinks:
+    path: Components/GsecLinks
+  # GSEC (R-2701-IOS F): “Call diagnostics” — shared call diagnostics log and analysis (app + NSE, `swift test`)
+  GsecCallDiagnostics:
+    path: Components/GsecCallDiagnostics
+  # GSEC (L2c): gsec lab — round video messages, voice message trimming, checklists
+  GsecContent:
+    path: Components/GsecContent
+  # GSEC (L2-B): gsec lab — folders, saved messages, no forwarding; tested with `swift test`
+  GsecOrganize:
+    path: Components/GsecOrganize
+  # GSEC (L2-A): gsec lab — channels and topics as tabs (logic, views, gallery; tested with `swift test`)
+  GsecRooms:
+    path: Components/GsecRooms
+  # GSEC (R-2701): communities (gsec spaces), welcome message, forwarding with source (`swift test`)
+  GsecCommunities:
+    path: Components/GsecCommunities
+  # GSEC (L2-D): gsec lab tools — scheduled messages, GIFs, local search (`swift test`)
+  GsecTools:
+    path: Components/GsecTools
+  # GSEC (L2-E): gsec lab — clear chat history without leaving (`swift test`)
+  GsecHistory:
+    path: Components/GsecHistory
+  # GSEC (L2-F): gsec lab — custom contact names, E2EE-synced (`swift test`)
+  GsecContacts:
+    path: Components/GsecContacts
+  AnalyticsEvents:
+    url: https://github.com/matrix-org/matrix-analytics-events
+    exactVersion: 0.38.0
+    # path: ../matrix-analytics-events
+  EmbeddedElementCall:
+    url: https://github.com/element-hq/element-call-swift # WebView implementation
+    exactVersion: 0.28.2
+  ElementCall:
+    url: https://github.com/element-hq/element-call-ios # Native implementation
+    exactVersion: 0.1.0-rc.15
+    # path: ../element-call-ios
+  Emojibase:
+    url: https://github.com/matrix-org/emojibase-bindings
+    revision: 60bc01f2e3b31445dc723f5af1a777b63d18e6c2 # pinned due to https://github.com/matrix-org/emojibase-bindings/issues/59
+    # exactVersion: 1.5.0
+    # path: ../emojibase-bindings
+  SwiftOGG:
+    url: https://github.com/element-hq/swift-ogg
+    exactVersion: 0.0.4
+    # path: ../swift-ogg
+  WysiwygComposer:
+    url: https://github.com/element-hq/matrix-rich-text-editor-swift
+    exactVersion: 2.42.1
+    # path: ../matrix-rich-text-editor/platforms/ios/lib/WysiwygComposer
+  
+  # External dependencies
+  Algorithms:
+    url: https://github.com/apple/swift-algorithms
+    exactVersion: 1.2.1
+  AsyncAlgorithms:
+    url: https://github.com/apple/swift-async-algorithms
+    exactVersion: 1.1.6
+  Collections:
+    url: https://github.com/apple/swift-collections
+    exactVersion: 1.7.1
+  DeviceKit:
+    url: https://github.com/devicekit/DeviceKit
+    exactVersion: 5.9.0
+  DSWaveformImage:
+    url: https://github.com/dmrschmidt/DSWaveformImage
+    exactVersion: 14.5.0
+  Dynamic:
+    url: https://github.com/mhdhejazi/Dynamic
+    exactVersion: 1.2
+  GZIP:
+    url: https://github.com/nicklockwood/GZIP
+    exactVersion: 1.3.2
+  KeychainAccess:
+    url: https://github.com/kishikawakatsumi/KeychainAccess
+    exactVersion: 4.2.2
+  Kingfisher:
+    url: https://github.com/onevcat/Kingfisher
+    exactVersion: 8.13.0
+  KZFileWatchers:
+    url: https://github.com/krzysztofzablocki/KZFileWatchers
+    exactVersion: 1.2.0
+  LoremSwiftum:
+    url: https://github.com/lukaskubanek/LoremSwiftum
+    exactVersion: 2.2.3
+  LRUCache:
+    url: https://github.com/nicklockwood/LRUCache
+    exactVersion: 1.3.0
+  Mantis:
+    url: https://github.com/guoyingtao/Mantis
+    exactVersion: 3.1.0
+  MapLibre:
+    url: https://github.com/maplibre/maplibre-gl-native-distribution
+    exactVersion: 6.31.0
+  PostHog:
+    url: https://github.com/PostHog/posthog-ios
+    exactVersion: 3.85.3
+  Sentry:
+    url: https://github.com/getsentry/sentry-apple-binaries
+    exactVersion: 9.29.2
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    exactVersion: 1.19.7
+  SwiftFlow:
+    url: https://github.com/tevelee/SwiftUI-Flow.git
+    exactVersion: 3.5.1
+  SwiftSoup:
+    url: https://github.com/scinfu/SwiftSoup.git
+    exactVersion: 2.13.9
+  SwiftState:
+    url: https://github.com/ReactKit/SwiftState
+    exactVersion: 6.0.1
+  Version:
+    url: https://github.com/mxcl/Version
+    exactVersion: 2.2.1
+
+aggregateTargets:
+  Periphery:
+    buildScripts:
+    - name: Scan
+      script: |
+        export PATH="$PATH:/opt/homebrew/bin"
+        periphery scan --format xcode
+      basedOnDependencyAnalysis: false
+

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GSEC (D111): invite text added by the gsec fork (not managed by Localazy). %1$s is the geopot.eu link to my profile. -->
+<resources>
+    <string name="gsec_invite_friends_text">Hi, let\'s talk on gSec: %1$s</string>
+</resources>

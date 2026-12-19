@@ -1,0 +1,28 @@
+/*
+Copyright 2019-2024 New Vector Ltd.
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only OR LicenseRef-Element-Commercial
+Please see LICENSE files in the repository root for full details.
+*/
+
+.mx_AuthHeader {
+    display: flex;
+    flex-direction: column;
+    width: 206px;
+    padding: 25px 25px;
+    box-sizing: border-box;
+}
+
+@media only screen and (max-width: 480px) {
+    .mx_AuthHeader {
+        display: none;
+    }
+}
+
+/* GSEC: the left (logo) column only shows the blurred welcome background, which
+   renders washed-out grey behind our white wordmark. Give it a dark tint so the
+   logo keeps contrast and matches the dark right column. */
+.mx_AuthPage_modal_withBlur .mx_AuthHeader {
+    background-color: rgb(2, 6, 23, 0.72);
+    border-radius: var(--cpd-space-6x) 0 0 var(--cpd-space-6x);
+}

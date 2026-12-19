@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoRa (gSecCore) · gSec</title>
+<meta name="description" content="Short messages through your own gSecCore device (MeshCore protocol), even without a mobile network or internet, right in your gSec conversations.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/docs/en/lora">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="LoRa (gSecCore) · gSec">
+<meta property="og:description" content="Short messages through your own gSecCore device (MeshCore protocol), even without a mobile network or internet, right in your gSec conversations.">
+<meta property="og:url" content="https://geopot.eu/docs/en/lora">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-en.png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc docs">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-crumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a> <span aria-hidden="true">›</span> <span>LoRa (gSecCore)</span></nav>
+<main>
+<h1>LoRa (gSecCore)</h1>
+<p class="meta">Short messages through your own gSecCore device (MeshCore protocol), even without a mobile network or internet, right in your gSec conversations.</p>
+<p>With a <strong>gSecCore</strong> device connected over Bluetooth, gSec sends short messages over LoRa radio even when you have no mobile network or internet. gSecCore is a device with gSecCore firmware built on the open <strong>MeshCore</strong> protocol. The feature is optional: without a device, all of gSec works as usual.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul><li>Connects to your gSecCore device over Bluetooth. You enter the device PIN once; after that gSec connects by itself.</li><li>On the first connection it sets the Slovak preset (869.618 MHz, BW 62.5 kHz, SF 7, CR 5) if the device does not have it yet. Nothing else needs to be set up.</li><li><strong>Contacts are linked automatically:</strong> when you have an encrypted direct conversation with someone in gSec and you both have a gSecCore device, gSec exchanges your MeshCore public keys through that conversation. Then you can write to each other over LoRa without manual pairing.</li><li>LoRa messages appear <strong>in the same conversation</strong> as ordinary messages. Messages are marked <strong>📡 LoRa</strong> or <strong>🌐 Internet</strong> (in conversations linked to LoRa).</li><li>When you are offline, gSec offers to send over LoRa. The <strong>LoRa only</strong> switch in a conversation sends messages only over LoRa, never over the internet.</li><li><strong>LoRa channels:</strong> you create a private channel from a conversation or group — gSec generates a random 16-byte secret key and sends it to the members through the encrypted conversation. You can also join the public channel and #hashtag channels.</li></ul>
+<h2 id="where-to-find-it">Where to find it</h2>
+<ul><li><strong>iPhone:</strong> the <strong>LoRa</strong> tab in the bottom bar.</li><li><strong>Android:</strong> the <strong>LoRa</strong> button in the top bar of the home screen.</li><li>The LoRa screen shows the device state (connection, battery, signal), contacts in range, channels and messages from devices that are not your gSec contacts.</li><li><strong>Private channel and LoRa only:</strong> in the conversation details, LoRa section.</li></ul>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<ul><li>On the LoRa screen choose <strong>Find gSecCore device</strong> and select it. Only then does the app ask for the Bluetooth permission. The system asks for the device PIN once – enter it within 30 seconds, otherwise the device cancels pairing and you search and select it again.</li><li>To disconnect: <strong>Disconnect</strong>; to remove it completely: <strong>Forget device</strong>.</li><li>If you used a Meshtastic radio before: gSec no longer supports it and tells you once when you first start the new version.</li></ul>
+<h2 id="who-can-use-it">Who can use it</h2>
+<p>Anyone with a gSecCore device (or another MeshCore device with Bluetooth companion firmware). Automatic linking works between people who share an encrypted direct conversation in gSec.</p>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table><thead><tr><th scope="col">Platform</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">iPhone</th><td>Yes, while the app is open.</td></tr><tr><th scope="row">Android</th><td>Yes. Notifies about LoRa messages in the background as long as the system keeps the app running.</td></tr><tr><th scope="row">Web</th><td>No.</td></tr><tr><th scope="row">Desktop (Windows, macOS)</th><td>No.</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li>LoRa messages are short (the app shows the byte count) and slow; attachments, voice messages and calls do not go over LoRa.</li><li>Range depends on the terrain and on other MeshCore nodes (repeaters) nearby.</li><li>LoRa messages are stored only on the phone that sent or received them — not on the gSec server and not on your other devices.</li><li><strong>iPhone:</strong> the device communicates only while the app is open (gSec does not use Bluetooth in the background).</li></ul>
+<h2 id="privacy-what-is-encrypted-and-what-the-server-sees">Privacy: what is encrypted and what the server sees</h2>
+<ul><li>LoRa messages do not go through the gSec server at all. The server only sees the encrypted message with the key (a MeshCore public key for a contact, the secret key for a private channel) that gSec sends to your encrypted conversation — it cannot read its content.</li><li><strong>Direct messages</strong> are encrypted by the device as defined by the MeshCore protocol: the sender's private key and the recipient's public key (Ed25519, X25519 key exchange) give a shared key; the message is encrypted with AES-128 and checked with a truncated HMAC-SHA256 (2 bytes). The key for a pair never changes (no forward secrecy) and the AES mode is ECB — this is weaker than the encryption of ordinary gSec messages.</li><li>A <strong>private channel</strong> is encrypted with AES-128 using the channel's 16-byte secret key; anyone who has the key can read it.</li><li><strong>The public channel and #hashtag channels are not private:</strong> the public channel key is publicly known and a #hashtag channel key can be derived from its name.</li><li><strong>What other nodes in the network see (without keys):</strong> that you transmit; the packet type (message, acknowledgement, node advert); for a direct message 1-byte fingerprints of the sender's and recipient's keys; for a channel a 1-byte channel fingerprint; the route through repeaters (short node fingerprints); the message size and delivery acknowledgements.</li><li>A <strong>node advert</strong> is unencrypted and signed: it contains the public key, the device name and its location if one is set on the device. gSec does not set a location on the device.</li><li>In a channel message the sender's device name is part of the encrypted text — only people with the channel key see it.</li></ul>
+<p>More: <a href="/docs/en/privacy">Privacy</a>.</p>
+<nav class="doc-pager" aria-label="Topics"><a class="prev" href="/docs/en/welcome"><span>Previous</span>Welcome message</a><a class="all" href="/docs/en/">All topics</a><a class="next" href="/docs/en/notifications"><span>Next</span>Notifications</a></nav>
+</main>
+<footer class="doc-foot"><a href="/docs/en/">Documentation</a> · <a href="/support">Help & contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · © 2026 gSec</footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+    "default_server_config": {
+        "m.homeserver": {
+            "base_url": "https://__MATRIX_DOMAIN__",
+            "server_name": "__SERVER_NAME__"
+        }
+    },
+    "brand": "gSec",
+    "disable_custom_urls": true,
+    "disable_guests": true,
+    "disable_3pid_login": true,
+    "default_theme": "light",
+    "show_labs_settings": false,
+    "room_directory": {
+        "servers": [
+            "__SERVER_NAME__"
+        ]
+    },
+    "setting_defaults": {
+        "UIFeature.urlPreviews": false,
+        "UIFeature.thirdPartyId": false
+    },
+    "element_call": {
+        "brand": "gSec Call"
+    },
+    "branding": {
+        "auth_footer_links": [
+            {
+                "text": "Download apps",
+                "url": "https://__APP_DOMAIN__/download/"
+            },
+            {
+                "text": "Privacy",
+                "url": "https://__SERVER_NAME__/privacy"
+            },
+            {
+                "text": "Terms / Podmienky",
+                "url": "https://__SERVER_NAME__/terms"
+            },
+            {
+                "text": "info@geopot.eu",
+                "url": "mailto:info@geopot.eu"
+            }
+        ]
+    },
+    "terms_and_conditions_links": [
+        {
+            "text": "Privacy Policy",
+            "url": "https://__SERVER_NAME__/privacy"
+        },
+        {
+            "text": "Terms of Use",
+            "url": "https://__SERVER_NAME__/terms"
+        },
+        {
+            "text": "Delete account",
+            "url": "https://__SERVER_NAME__/delete-account"
+        },
+        {
+            "text": "Contact / Kontakt: info@geopot.eu",
+            "url": "mailto:info@geopot.eu"
+        }
+    ]
+}

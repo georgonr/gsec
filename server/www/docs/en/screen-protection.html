@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen protection and forwarding ban · gSec</title>
+<meta name="description" content="Screen protection makes screenshots and recordings of a chat harder; the forwarding ban hides forwarding, copying, saving and sharing of messages.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/docs/en/screen-protection">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="Screen protection and forwarding ban · gSec">
+<meta property="og:description" content="Screen protection makes screenshots and recordings of a chat harder; the forwarding ban hides forwarding, copying, saving and sharing of messages.">
+<meta property="og:url" content="https://geopot.eu/docs/en/screen-protection">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-en.png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc docs">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-crumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a> <span aria-hidden="true">›</span> <span>Screen protection and forwarding ban</span></nav>
+<main>
+<h1>Screen protection and forwarding ban</h1>
+<p class="meta">Screen protection makes screenshots and recordings of a chat harder; the forwarding ban hides forwarding, copying, saving and sharing of messages.</p>
+<p>Two chat settings for sensitive conversations: <strong>Screen protection</strong> makes capturing the screen harder, and <strong>No forwarding or saving</strong> hides, in gSec apps, the ways of getting messages out of the chat. Neither is perfect protection – see Limits.</p>
+<h2 id="what-it-does">What it does</h2>
+<p><strong>Screen protection</strong></p>
+<ul><li><strong>Android:</strong> blocks screenshots and screen recording in the chat; if a screenshot still succeeds (Android 14+), the others are notified.</li><li><strong>iPhone:</strong> screenshots cannot be blocked. The app hides the chat while the screen is recorded or mirrored and in the app switcher; when someone takes a screenshot, the others in the chat get the message “📸 … took a screenshot”.</li><li><strong>Desktop:</strong> gSec prevents capturing the window where the system allows it.</li><li><strong>Web:</strong> nothing can be blocked; the web app only states truthfully that protection is on.</li></ul>
+<p><strong>No forwarding or saving</strong></p>
+<ul><li>Hides <strong>Forward</strong>, <strong>Share</strong>, <strong>Copy</strong>, <strong>Save</strong> and media download in the chat for all members. The message menu shows “Forwarding, copying and saving are turned off in this chat.”</li><li>It also blocks forwarding posts from a <a href="/docs/en/channels">channel</a>.</li></ul>
+<h2 id="where-to-find-it">Where to find it</h2>
+
+<p>Chat details (tap the name in the header) → the chat's privacy settings → <strong>Screen protection</strong> and <strong>No forwarding or saving</strong>. A line in the chat announces the change, for example “Ana turned on screen protection”.</p>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<p>Both settings are off by default and are turned on with a switch. They apply to the whole chat, so to all members at once.</p>
+<h2 id="who-can-use-it">Who can use it</h2>
+<ul><li><strong>Screen protection:</strong> in a direct chat both people; in a group or channel those allowed to change room settings (admins).</li><li><strong>Forwarding ban:</strong> only the chat's admins.</li></ul>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table><thead><tr><th scope="col">Platform</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">iPhone</th><td>Hides the chat during recording and mirroring, screenshot notice; forwarding ban.</td></tr><tr><th scope="row">Android</th><td>Blocks screenshots and recording; forwarding ban.</td></tr><tr><th scope="row">Web</th><td>Screen protection only as a notice; forwarding ban yes.</td></tr><tr><th scope="row">Desktop (Windows, macOS)</th><td>Window protected from capture where the system allows it; forwarding ban.</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li>Nothing can stop someone photographing the screen with another device.</li><li>The forwarding ban only works in gSec apps. Other Matrix apps ignore it.</li><li>Messages someone saved or copied before it was turned on stay as they are.</li><li>A screenshot notice is sent only where the system tells the app about it (iPhone, Android 14+).</li></ul>
+<h2 id="privacy-what-is-encrypted-and-what-the-server-sees">Privacy: what is encrypted and what the server sees</h2>
+<ul><li>Both settings are stored in the chat's state, which the server sees (on/off and who changed it).</li><li>The screenshot notice is an ordinary chat message; in an encrypted chat it is end-to-end encrypted.</li><li>Message content stays encrypted regardless of these settings.</li></ul>
+<nav class="doc-pager" aria-label="Topics"><a class="prev" href="/docs/en/round-video"><span>Previous</span>Round videos</a><a class="all" href="/docs/en/">All topics</a><a class="next" href="/docs/en/welcome"><span>Next</span>Welcome message</a></nav>
+</main>
+<footer class="doc-foot"><a href="/docs/en/">Documentation</a> · <a href="/support">Help & contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · © 2026 gSec</footer>
+</body>
+</html>

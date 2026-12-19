@@ -1,0 +1,15 @@
+# gsec push (A-PUSH, DECISIONS D156): UnifiedPush server (ntfy) for Android without Google services.
+# Reachable only through nginx: GET {UP_BASE}/<topic>/json (the app's stream) from anywhere, publishing only from the
+# gsec Docker network (gsec-wake's Matrix push gateway). No web UI, no accounts, no attachments, no e-mail/phone.
+listen-http: ":80"
+behind-proxy: true
+cache-file: "/var/cache/ntfy/cache.db"
+cache-duration: "24h"
+keepalive-interval: "45s"
+web-root: "disable"
+enable-signup: false
+enable-login: false
+enable-reservations: false
+attachment-cache-dir: ""
+visitor-subscription-limit: 30
+log-level: "info"

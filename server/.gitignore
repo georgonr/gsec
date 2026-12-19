@@ -1,0 +1,10 @@
+# generated on first run / runtime data — never commit
+.env
+data/
+secrets/
+backups/
+# GSEC web dist is downloaded by scripts/fetch-web.sh
+app/*
+!app/.gitkeep
+.old-stack-*/
+mas/mas-cli

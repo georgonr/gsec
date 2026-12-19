@@ -1,0 +1,97 @@
+/* GSEC strings (table "Gsec", GsecL10n). English only. */
+
+"gsec_nc_title" = "Notifications & calls";
+"gsec_nc_intro" = "Each row shows the current iOS setting. Turning a row on asks iOS for permission, or opens Settings where iOS only allows the change there.";
+"gsec_nc_missing_banner" = "gSec needs this for reliable notifications and calls:";
+"gsec_nc_missing" = "Missing";
+"gsec_nc_section_notifications" = "Notifications";
+"gsec_nc_section_calls" = "Calls";
+"gsec_nc_section_tests" = "Try it";
+
+"gsec_nc_row_notifications" = "Allow notifications";
+"gsec_nc_row_sound" = "Sound";
+"gsec_nc_row_lock_screen" = "Lock screen";
+"gsec_nc_row_banners" = "Banners";
+"gsec_nc_row_callkit" = "Calls via CallKit";
+"gsec_nc_row_microphone" = "Microphone";
+"gsec_nc_row_camera" = "Camera";
+
+"gsec_nc_auth_authorized" = "On";
+"gsec_nc_auth_provisional" = "Delivered quietly only — turn on for full notifications";
+"gsec_nc_auth_denied" = "Off in iOS Settings";
+"gsec_nc_auth_not_determined" = "Not allowed yet — turn on to allow";
+"gsec_nc_needs_notifications" = "Allow notifications first";
+"gsec_nc_sound_on" = "On — messages play a sound";
+"gsec_nc_sound_off" = "Off — messages arrive silently";
+"gsec_nc_lock_on" = "On — notifications show on the lock screen";
+"gsec_nc_lock_off" = "Off — nothing shows on the lock screen";
+"gsec_nc_banners_temporary" = "On — temporary banners";
+"gsec_nc_banners_persistent" = "On — persistent banners";
+"gsec_nc_banners_off" = "Off — nothing pops up";
+"gsec_nc_callkit_on" = "Available — an incoming call rings like a phone call, also on the lock screen (CallKit needs no permission)";
+"gsec_nc_callkit_region" = "Not available in this region (Apple does not allow CallKit in China) — calls ring only inside gSec";
+"gsec_nc_callkit_test_ok" = "ringing test passed";
+"gsec_nc_callkit_test_failed" = "ringing test failed: %@";
+"gsec_nc_av_authorized" = "Access allowed";
+"gsec_nc_av_denied" = "Access denied — turn on in iOS Settings";
+"gsec_nc_av_restricted" = "Restricted by Screen Time or device management";
+"gsec_nc_av_not_determined" = "Not allowed yet — turn on to allow";
+
+"gsec_nc_settings_title" = "Open Settings";
+"gsec_nc_settings_open" = "Open Settings";
+"gsec_nc_hint_notifications" = "In Settings → Notifications, turn on “Allow Notifications”.";
+"gsec_nc_hint_sound" = "In Settings → Notifications, turn on “Sounds”.";
+"gsec_nc_hint_lock_screen" = "In Settings → Notifications, turn on “Lock Screen”.";
+"gsec_nc_hint_banners" = "In Settings → Notifications, turn on “Banners” (the “Persistent” style is the safest).";
+"gsec_nc_hint_callkit" = "CallKit needs no permission.";
+"gsec_nc_hint_microphone" = "In Settings, turn on “Microphone”.";
+"gsec_nc_hint_camera" = "In Settings, turn on “Camera”.";
+"gsec_nc_hint_turn_off" = "iOS does not let an app turn this off itself — you can do it in Settings → gSec.";
+
+"gsec_nc_request_all" = "Turn on everything needed";
+"gsec_nc_test_notification" = "Send a test notification";
+"gsec_nc_test_ringtone" = "Test ringing";
+"gsec_nc_test_notification_body" = "Test notification — this is how a new message looks.";
+"gsec_nc_test_notification_sent" = "The test notification arrives in 5 seconds — you can lock the phone now.";
+"gsec_nc_test_notification_silent" = "Sound is off, so it will be silent.";
+"gsec_nc_test_notification_failed" = "Could not schedule the test notification: %@";
+"gsec_nc_test_notification_denied" = "Notifications are not allowed, so no test notification can be shown.";
+"gsec_nc_ringtone_caller" = "gSec — ringing test";
+"gsec_nc_ringtone_running" = "Ringing via CallKit for 5 seconds…";
+"gsec_nc_ringtone_done" = "Ringing test finished: CallKit accepted the test call and rang for 5 seconds (in silent mode it only vibrates).";
+"gsec_nc_ringtone_fallback" = "CallKit could not ring (%@) — gSec plays a sound for 5 seconds instead.";
+
+/* D94: names that upstream gives as "Element …" */
+"gsec_sound_default" = "gSec default";
+"gsec_sound_fade" = "gSec fade";
+"gsec_legacy_call" = "Unsupported call. Ask the caller to call again from the gSec app.";
+
+/* D95: disappearing messages (m.room.retention) */
+"gsec_dm_title" = "Disappearing messages";
+"gsec_dm_off" = "Off";
+"gsec_dm_5_minutes" = "5 minutes";
+"gsec_dm_1_hour" = "1 hour";
+"gsec_dm_1_day" = "1 day";
+"gsec_dm_1_week" = "1 week";
+"gsec_dm_explanation" = "Messages in this chat disappear for everyone after the chosen time — older ones too. The gSec server deletes them and the gSec apps stop showing them. Anything someone copied, forwarded or photographed in the meantime can't be taken back.";
+"gsec_dm_state_on" = "%1$@ turned on disappearing messages: %2$@";
+"gsec_dm_state_off" = "%1$@ turned off disappearing messages";
+
+/* D96: screen protection (eu.geopot.gsec.screen_protection) */
+"gsec_sp_title" = "Screen protection";
+"gsec_on" = "On";
+"gsec_sp_explanation" = "The gSec Android app blocks screenshots and screen recording in this chat. On iPhone and on the web this can't be blocked: the iPhone app hides the chat while the screen is recorded or shared, and when someone takes a screenshot, the others are told. gSec for desktop prevents capturing the window where the system allows it. Nothing can stop someone photographing the screen with another device.";
+"gsec_sp_state_on" = "%1$@ turned on screen protection";
+"gsec_sp_state_off" = "%1$@ turned off screen protection";
+"gsec_sp_screenshot_notice" = "📸 %1$@ took a screenshot";
+"gsec_sp_shield" = "This chat is protected.";
+
+/* GSEC (R-2701-IOS F): call diagnostics (Settings → Notifications & calls) */
+"gsec_calldiag_title" = "Call diagnostics";
+"gsec_calldiag_intro" = "What happened to recent incoming calls: whether the phone rang through the system call screen or showed only a notification, and why. Copy the text and send it with your report.";
+"gsec_calldiag_no_calls" = "No incoming call recorded yet.";
+"gsec_calldiag_findings" = "Findings (newest first)";
+"gsec_calldiag_log" = "Log (newest first)";
+"gsec_calldiag_copy" = "Copy as text";
+"gsec_calldiag_copied" = "Copied";
+"gsec_calldiag_clear" = "Clear the log";

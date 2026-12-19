@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device verification and key backup · gSec</title>
+<meta name="description" content="Why and how to confirm a new device, how the recovery key works and how the encryption key backup works.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/docs/en/verification">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="Device verification and key backup · gSec">
+<meta property="og:description" content="Why and how to confirm a new device, how the recovery key works and how the encryption key backup works.">
+<meta property="og:url" content="https://geopot.eu/docs/en/verification">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-en.png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc docs">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-crumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a> <span aria-hidden="true">›</span> <span>Device verification and key backup</span></nav>
+<main>
+<h1>Device verification and key backup</h1>
+<p class="meta">Why and how to confirm a new device, how the recovery key works and how the encryption key backup works.</p>
+<p>Encrypted messages can only be read on devices that have the keys. That is why you have to confirm a new device – with another of your signed-in devices or with your recovery key. Until you do, gSec does not let the new sign-in continue.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul><li><strong>Device verification:</strong> the new device and one of your already signed-in devices show the same set of emoji. If they match, you confirm on both and the new device gets access to the keys. Instead of emoji you can scan a QR code (see the platform table).</li><li><strong>Recovery key:</strong> a long key that confirms a new device even without another device and unlocks the key backup.</li><li><strong>Key backup:</strong> the keys of your encrypted chats are stored on the server, encrypted with the recovery key. That is why you also see older history on a new device.</li><li><strong>Verifying another person:</strong> in their profile you can check that you are talking to the right person (also by comparing emoji).</li></ul>
+<h2 id="where-to-find-it">Where to find it</h2>
+
+<ul><li>At the first sign-in on a new device: <strong>Use another device</strong> or <strong>Use recovery key</strong>.</li><li>Recovery key and backup: Settings → <strong>Encryption</strong>.</li></ul>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<p>Verifying a new device is mandatory and cannot be turned off. You create the recovery key in the encryption settings; this also turns on the key backup. You can change the key there too.</p>
+<div class="callout"><p>Do not choose <strong>Reset identity</strong> just because you do not have your recovery key at hand. After a reset, older encrypted messages can no longer be read on the new device.</p></div>
+<h2 id="who-can-use-it">Who can use it</h2>
+<p>Every user, for their own devices.</p>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table><thead><tr><th scope="col">Platform</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">iPhone</th><td>Verification by comparing emoji, recovery key, key backup.</td></tr><tr><th scope="row">Android</th><td>Verification by emoji or by scanning a QR code, recovery key, key backup.</td></tr><tr><th scope="row">Web</th><td>Verification by emoji; can show a QR code for an Android phone to scan. Recovery key, key backup.</td></tr><tr><th scope="row">Desktop (Windows, macOS)</th><td>Same as web.</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li>Without another signed-in device and without the recovery key, older encrypted messages cannot be read – not even with the operator's help.</li><li>gSec never keeps the recovery key in readable form. If you lose it, you can only create a new one from a signed-in, verified device.</li><li>If your new device cannot be verified, gSec shows it as unverified; others in encrypted chats can see that.</li></ul>
+<h2 id="privacy-what-is-encrypted-and-what-the-server-sees">Privacy: what is encrypted and what the server sees</h2>
+<ul><li>The server sees the list of your devices and their public keys (needed so others can encrypt for you).</li><li>The key backup on the server is encrypted with your recovery key, which only you have. The server cannot read it.</li><li>A verification request may wake your other devices with a notification; the notification contains nothing from your messages.</li></ul>
+<nav class="doc-pager" aria-label="Topics"><a class="prev" href="/docs/en/account"><span>Previous</span>Account and sign-in</a><a class="all" href="/docs/en/">All topics</a><a class="next" href="/docs/en/chats"><span>Next</span>Chats</a></nav>
+</main>
+<footer class="doc-foot"><a href="/docs/en/">Documentation</a> · <a href="/support">Help & contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · © 2026 gSec</footer>
+</body>
+</html>

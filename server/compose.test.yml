@@ -1,0 +1,23 @@
+# Lokálny test (CI: ci/workflows/server-smoke.yml). NIE pre produkciu.
+#   COMPOSE_FILE=compose.yml:compose.test.yml ./deploy.sh --no-letsencrypt
+# Rozdiely voči produkcii:
+#   - certbot sa nespúšťa (certifikát ostáva self-signed z deploy.sh),
+#   - lk-jwt-service neoveruje TLS (self-signed certifikát na nginx:443/8448),
+#   - LiveKit nezisťuje verejnú IP cez STUN (LIVEKIT_USE_EXTERNAL_IP=false v .env).
+# server_name je example.org (homeserver chat.example.org, D85); testy mapujú domény na 127.0.0.1 cez /etc/hosts.
+services:
+  certbot:
+    profiles: ["production-only"]
+  lk-jwt-service:
+    environment:
+      LIVEKIT_INSECURE_SKIP_VERIFY_TLS: YES_I_KNOW_WHAT_I_AM_DOING
+      LIVEKIT_LOG_LEVEL: debug
+  synapse:
+    # voľnejšie rate limity pre prihlásenia — všetci testovací klienti majú lokálne rovnakú IP
+    command: ["run", "--config-path", "/config/homeserver.yaml", "--config-path", "/test/test-overrides.yaml"]
+    volumes:
+      - ./templates/synapse/test-overrides.yaml:/test/test-overrides.yaml:ro
+      # push brány (ntfy/Sygnal) volá Synapse cez https a overuje certifikát — v teste je self-signed
+      - ./data/certbot/conf/live/gsec/fullchain.pem:/test/ca.pem:ro
+    environment:
+      SSL_CERT_FILE: /test/ca.pem

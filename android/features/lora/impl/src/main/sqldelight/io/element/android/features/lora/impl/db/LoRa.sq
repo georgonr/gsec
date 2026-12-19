@@ -1,0 +1,174 @@
+-- GSEC (LORA-PHASE2): LoRa store schema v1, the same DDL as iOS (spec §2.2).
+-- SPDX-License-Identifier: AGPL-3.0-only
+
+CREATE TABLE meta (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
+
+CREATE TABLE board (
+  board_key      TEXT PRIMARY KEY NOT NULL,
+  name           TEXT NOT NULL,
+  since_lastmod  INTEGER NOT NULL DEFAULT 0,
+  max_contacts   INTEGER NOT NULL DEFAULT 0,
+  max_channels   INTEGER NOT NULL DEFAULT 0,
+  last_seen_ms   INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE contact (
+  public_key     TEXT PRIMARY KEY NOT NULL,
+  type           INTEGER NOT NULL,
+  name           TEXT NOT NULL,
+  alias          TEXT,
+  is_saved       INTEGER NOT NULL DEFAULT 0,
+  heard_at_ms    INTEGER,
+  out_path_len   INTEGER NOT NULL DEFAULT 255,
+  out_path       BLOB,
+  advert_hops    INTEGER,
+  advert_snr     REAL,
+  last_msg_snr   REAL,
+  gsec_user_id   TEXT,
+  gsec_room_id   TEXT,
+  gsec_card_ts   INTEGER,
+  created_ms     INTEGER NOT NULL
+);
+
+CREATE TABLE board_contact (
+  board_key      TEXT NOT NULL,
+  public_key     TEXT NOT NULL,
+  lastmod        INTEGER NOT NULL,
+  last_advert    INTEGER NOT NULL,
+  flags          INTEGER NOT NULL,
+  PRIMARY KEY (board_key, public_key)
+);
+
+CREATE TABLE grp (
+  secret_hex     TEXT PRIMARY KEY NOT NULL,
+  name           TEXT NOT NULL,
+  kind           INTEGER NOT NULL,
+  public_ack     INTEGER NOT NULL DEFAULT 0,
+  created_ms     INTEGER NOT NULL
+);
+
+CREATE TABLE board_slot (board_key TEXT NOT NULL, slot INTEGER NOT NULL, secret_hex TEXT NOT NULL,
+  PRIMARY KEY (board_key, slot));
+
+CREATE TABLE conversation (
+  id             TEXT PRIMARY KEY NOT NULL,
+  last_message_ms INTEGER NOT NULL DEFAULT 0,
+  last_read_ms   INTEGER NOT NULL DEFAULT 0,
+  unread         INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE message (
+  id             TEXT PRIMARY KEY NOT NULL,
+  conversation_id TEXT NOT NULL REFERENCES conversation(id),
+  outgoing       INTEGER NOT NULL,
+  sender_key     TEXT,
+  sender_name    TEXT,
+  text           TEXT NOT NULL,
+  radio_ts       INTEGER NOT NULL,
+  display_ms     INTEGER NOT NULL,
+  seq            INTEGER NOT NULL,
+  state          INTEGER NOT NULL,
+  attempt        INTEGER NOT NULL DEFAULT 0,
+  ack_codes      TEXT NOT NULL DEFAULT '',
+  last_flood     INTEGER NOT NULL DEFAULT 0,
+  due_ms         INTEGER,
+  rtt_ms         INTEGER,
+  snr            REAL,
+  path_len       INTEGER,
+  dedup_key      TEXT UNIQUE
+);
+CREATE INDEX message_conv ON message(conversation_id, display_ms, seq);
+CREATE INDEX message_pending ON message(state) WHERE outgoing = 1;
+
+metaGet:
+SELECT value FROM meta WHERE key = ?;
+
+metaSet:
+INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?);
+
+metaDelete:
+DELETE FROM meta WHERE key = ?;
+
+boardGet:
+SELECT * FROM board WHERE board_key = ?;
+
+boardUpsert:
+INSERT OR REPLACE INTO board VALUES ?;
+
+contactGet:
+SELECT * FROM contact WHERE public_key = ?;
+
+contactAll:
+SELECT * FROM contact;
+
+contactUpsert:
+INSERT OR REPLACE INTO contact VALUES ?;
+
+boardContactAll:
+SELECT * FROM board_contact WHERE board_key = ?;
+
+boardContactUpsert:
+INSERT OR REPLACE INTO board_contact VALUES ?;
+
+boardContactDelete:
+DELETE FROM board_contact WHERE board_key = ? AND public_key = ?;
+
+groupAll:
+SELECT * FROM grp ORDER BY created_ms;
+
+groupUpsert:
+INSERT OR REPLACE INTO grp VALUES ?;
+
+slotAll:
+SELECT * FROM board_slot WHERE board_key = ? ORDER BY slot;
+
+slotDeleteBoard:
+DELETE FROM board_slot WHERE board_key = ?;
+
+slotInsert:
+INSERT OR REPLACE INTO board_slot VALUES ?;
+
+conversationAll:
+SELECT * FROM conversation;
+
+conversationGet:
+SELECT * FROM conversation WHERE id = ?;
+
+conversationUpsert:
+INSERT OR REPLACE INTO conversation VALUES ?;
+
+conversationDelete:
+DELETE FROM conversation WHERE id = ?;
+
+messageDeleteConversation:
+DELETE FROM message WHERE conversation_id = ?;
+
+messagesOf:
+SELECT * FROM message WHERE conversation_id = ? ORDER BY display_ms, seq;
+
+messageDelete:
+DELETE FROM message WHERE id = ?;
+
+messageGet:
+SELECT * FROM message WHERE id = ?;
+
+messageInsert:
+INSERT OR IGNORE INTO message VALUES ?;
+
+messageUpdate:
+INSERT OR REPLACE INTO message VALUES ?;
+
+messagePending:
+SELECT * FROM message WHERE outgoing = 1 AND state IN (0, 1, 2) ORDER BY seq;
+
+messageByAck:
+SELECT * FROM message WHERE outgoing = 1 AND (',' || ack_codes || ',') LIKE ('%,' || ? || ',%') LIMIT 1;
+
+messageMove:
+UPDATE message SET conversation_id = ? WHERE conversation_id = ?;
+
+maxSeq:
+SELECT MAX(seq) AS m FROM message;
+
+changes:
+SELECT changes();

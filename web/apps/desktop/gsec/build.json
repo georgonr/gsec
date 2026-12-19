@@ -1,0 +1,10 @@
+{
+    "appId": "eu.geopot.gsec",
+    "name": "gsec",
+    "productName": "gSec",
+    "description": "gSec - private messenger",
+    "protocols": [
+        "eu.geopot.app",
+        "eu.geopot.gsec"
+    ]
+}

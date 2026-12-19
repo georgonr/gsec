@@ -1,0 +1,74 @@
+<!--
+  ~ GSEC (D99, LORA-CORE): gsec LoRa — gSecCore radios (MeshCore companion protocol) over Bluetooth LE. Requested at runtime only when the user opens LoRa and
+  ~ starts a scan (or gsec reconnects to the remembered radio, only with the permission already granted). No background location.
+  ~
+  ~ Android 12+ (API 31+): BLUETOOTH_SCAN with neverForLocation (the scan is never used to derive a location; gSecCore
+  ~ radios advertise the Nordic UART service UUID, which neverForLocation does not filter) + BLUETOOTH_CONNECT.
+  ~ Android 11 and older (API ≤ 30): the install-time BLUETOOTH + BLUETOOTH_ADMIN (maxSdkVersion 30). On these versions
+  ~ the system delivers BLE scan results only with a location permission (API 29–30: ACCESS_FINE_LOCATION, 23–28: COARSE
+  ~ or FINE) and location services on; gsec already declares FINE/COARSE for location sharing (features/location/impl),
+  ~ so nothing more is declared here — LoRa asks for FINE location on these versions when the user starts a scan.
+  ~
+  ~ GSEC (LORA-PHASE2, spec §11.2): the connected-device foreground service keeps the board link while gsec is in the
+  ~ background (started only with BLUETOOTH_CONNECT granted), the Companion Device Manager association lets it start
+  ~ from the background when the board is in range, and it starts again after boot.
+  ~
+  ~ SPDX-License-Identifier: AGPL-3.0-only
+  -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
+    <uses-permission android:name="android.permission.REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE" />
+
+    <!-- LoRa is optional: gsec installs on devices without Bluetooth LE. -->
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="false" />
+    <!-- GSEC (R-2612): BLUETOOTH / BLUETOOTH_ADMIN imply a REQUIRED android.hardware.bluetooth for Google Play
+         (aapt dump badging of b59: "uses-feature: android.hardware.bluetooth") — declare it optional as well. -->
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.companion_device_setup"
+        android:required="false" />
+
+    <application>
+        <service
+            android:name=".service.LoRaConnectionService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+        <service
+            android:name=".service.LoRaCompanionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE">
+            <intent-filter>
+                <action android:name="android.companion.CompanionDeviceService" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name=".service.LoRaBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

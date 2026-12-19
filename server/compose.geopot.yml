@@ -1,0 +1,49 @@
+# gSec (geopot.eu) na geohube: VM geopod-vm 10.10.10.104 za vstupnou bránou Caddy na hostiteľovi 138.201.57.61.
+#   COMPOSE_FILE=compose.yml:compose.geopot.yml  (zapíše ./deploy.sh --behind-caddy do .env)
+# Rozdiely voči ubuntu-tt (compose.yml ostáva 1:1):
+#   - TLS pre verejné domény robí Caddy → nginx publikuje len HTTP na 10.10.10.104:8080 (UFW/DOCKER-USER: len 10.10.10.1).
+#     Interné TLS (443, 8448) ostáva v Docker sieti pre služby, ktoré volajú verejné domény cez alias nginx
+#     (lk-jwt-service, Synapse → push brány); certifikát podpisuje interná CA (secrets/internal-ca), nie Let's Encrypt.
+#   - certbot nebeží; coturn počúva na 10.10.10.104:3478 (tcp+udp), relay 49160–49259/udp; LiveKit 7881/7882 na 10.10.10.104.
+#   - LiveKit má pevnú IP (hairpin: coturn vo VM posiela relay na verejnú IP → DNAT v /etc/ufw/before.rules).
+#   - Geopot OS dáta: /opt/app/srv-geopot (na ubuntu-tt /srv/geopot).
+#   - administrácia: tenká vrstva nad prenesenou gsec-admin:local (len texty gSec v app.py a logo), nie nový build.
+services:
+  nginx:
+    ports: !override
+      - "${HTTP_BIND:-10.10.10.104:8080}:80"
+
+  livekit:
+    ports: !override
+      - "${LIVEKIT_BIND_IP:-10.10.10.104}:7881:7881/tcp"
+      - "${LIVEKIT_BIND_IP:-10.10.10.104}:7882:7882/udp"
+    networks:
+      gsec:
+        ipv4_address: 172.30.0.249   # = LIVEKIT_IP (hairpin DNAT z VM)
+
+  certbot:
+    profiles: ["production-only"]
+
+  synapse:
+    environment:
+      SSL_CERT_FILE: /internal-ca/bundle.pem   # systémové CA + interná CA (push brány cez https://<doména>)
+    volumes:
+      - ./data/config/internal-ca/bundle.pem:/internal-ca/bundle.pem:ro
+
+  lk-jwt-service:
+    environment:
+      SSL_CERT_FILE: /internal-ca/bundle.pem   # LiveKit API a OpenID cez nginx (443/8448) s internou CA
+    volumes:
+      - ./data/config/internal-ca/bundle.pem:/internal-ca/bundle.pem:ro
+
+  admin:
+    build: !override
+      context: .
+      dockerfile: geopot/admin.Dockerfile
+    image: gsec-admin:local
+
+  geopot:
+    volumes: !override
+      - ./data/config/geopot:/etc/nginx/conf.d:ro
+      - ${GEOPOT_DIR:-/opt/app/srv-geopot}/ota:/srv/geopot/ota:ro
+      - ${GEOPOT_DIR:-/opt/app/srv-geopot}/factory:/srv/geopot/factory:ro

@@ -1,0 +1,48 @@
+GSEC (D114): reserved usernames answer exactly like taken ones.
+MAS policy data registration.banned_usernames (static config + dynamic list from /admin via the MAS admin API
+policy-data) still decides; this only changes how the violation is reported: register form → FieldError::Exists
+("This username is already taken"), GraphQL usernameAvailable → reason TAKEN without violation codes.
+
+diff --git a/crates/handlers/src/graphql/query/user.rs b/crates/handlers/src/graphql/query/user.rs
+index 7673c35..14395de 100644
+--- a/crates/handlers/src/graphql/query/user.rs
++++ b/crates/handlers/src/graphql/query/user.rs
+@@ -131,6 +131,19 @@ impl UserQuery {
+         // about the username itself (e.g. a banned requester) or has no code we
+         // know about. The codes we do recognise are only there to let clients
+         // localize the error, so they may well be empty.
++        // GSEC (D114): a banned (reserved) username is reported as taken, like in the register
++        // form, so that the availability check doesn't reveal that it is reserved
++        if res.violations.iter().any(|violation| {
++            violation.field.as_deref() == Some("username")
++                && violation.variant == Some(mas_policy::ViolationVariant::UsernameBanned)
++        }) {
++            return Ok(UsernameAvailability {
++                available: false,
++                reason: Some(UsernameUnavailableReason::Taken),
++                violation_codes: None,
++            });
++        }
++
+         if !res.violations.is_empty() {
+             let violation_codes: Vec<String> = res
+                 .violations
+diff --git a/crates/handlers/src/views/register/password.rs b/crates/handlers/src/views/register/password.rs
+index 1475906..82588a1 100644
+--- a/crates/handlers/src/views/register/password.rs
++++ b/crates/handlers/src/views/register/password.rs
+@@ -179,6 +179,14 @@ pub(super) async fn register(
+                         message: violation.msg,
+                     },
+                 ),
++                // GSEC (D114): a banned (reserved) username answers exactly like a taken one, so
++                // nobody can tell that it is reserved
++                Some("username")
++                    if violation.variant == Some(mas_policy::ViolationVariant::UsernameBanned) =>
++                {
++                    homeserver_denied_username = false;
++                    state.add_error_on_field(RegisterFormField::Username, FieldError::Exists);
++                }
+                 Some("username") => {
+                     // If the homeserver denied the username, but we also had an error on the policy
+                     // side, we don't want to show both, so we reset the state here

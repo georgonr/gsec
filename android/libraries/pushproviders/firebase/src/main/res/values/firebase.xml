@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gSec: Firebase Cloud Messaging configuration is not part of the public source.
+     Generate this file from your own google-services.json with android/gsec/firebase-config.py
+     (only Cloud Messaging is used; no Analytics/Crashlytics). Empty values disable FCM push. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="google_app_id" translatable="false" tools:ignore="UnusedResources"></string>
+    <string name="gcm_defaultSenderId" translatable="false"></string>
+    <string name="google_api_key" translatable="false"></string>
+    <string name="project_id" translatable="false" tools:ignore="UnusedResources"></string>
+</resources>

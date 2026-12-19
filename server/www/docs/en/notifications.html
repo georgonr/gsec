@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notifications · gSec</title>
+<meta name="description" content="How gSec delivers notifications for messages and calls, how to set them up and what Google and Apple see.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/docs/en/notifications">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="Notifications · gSec">
+<meta property="og:description" content="How gSec delivers notifications for messages and calls, how to set them up and what Google and Apple see.">
+<meta property="og:url" content="https://geopot.eu/docs/en/notifications">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-en.png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc docs">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-crumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a> <span aria-hidden="true">›</span> <span>Notifications</span></nav>
+<main>
+<h1>Notifications</h1>
+<p class="meta">How gSec delivers notifications for messages and calls, how to set them up and what Google and Apple see.</p>
+<p>gSec notifies you about new messages, mentions and calls. A notification only says that something arrived; the app fetches the text from the gSec server and decrypts it on the device.</p>
+
+<h2 id="what-it-does">What it does</h2>
+<ul><li>Notifies you about a new message, a mention, an invitation and an incoming call.</li><li>On Android and iPhone it shows the sender's name and the text, which the app decrypts itself on the phone.</li><li>The <strong>Notifications &amp; calls</strong> screen shows the real state of everything notifications need, and helps you turn on what is missing.</li></ul>
+<h2 id="where-to-find-it">Where to find it</h2>
+<ul><li><strong>Settings → Notifications &amp; calls</strong> (Android, iPhone, web and desktop).</li><li>Notifications for one chat: chat details → <strong>Notifications</strong> (all messages, mentions only, mute). Mute a channel in its details → <strong>Mute</strong>.</li></ul>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<ul><li>On first start the app asks for permission to show notifications. If something is missing, the <strong>Notifications &amp; calls</strong> screen opens by itself after installing and after every update, and asks for the missing items one after another.</li><li><strong>Android</strong> shows switches for: notifications allowed, pop-up, lock screen, full-screen calls, unrestricted battery, sound and vibration, call ringing, wake the screen, microphone and camera. <strong>Turn on everything needed</strong> goes through them in a row.</li><li>All platforms have buttons for a test notification and a ringing test.</li><li>To turn notifications off, switch them off in the system settings (the app opens them for you); mute single chats in their details.</li></ul>
+<h2 id="who-can-use-it">Who can use it</h2>
+<p>Every user on their own devices. Settings apply to the device where you change them; muting a chat applies to your whole account.</p>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table><thead><tr><th scope="col">Platform</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">iPhone</th><td>Yes, through Apple (APNs). Calls through CallKit.</td></tr><tr><th scope="row">Android</th><td>Yes, through Google (Firebase Cloud Messaging); without Google services through gSec's own push (<a href="/docs/en/notifications-without-google">Notifications without Google services</a>). On some phones (for example Samsung) you need to allow pop-ups, the lock screen and unrestricted battery.</td></tr><tr><th scope="row">Web</th><td>Yes, through Web Push, also with the tab in the background or closed, as long as the browser runs. Verified in Chrome; Firefox and Safari were not tested.</td></tr><tr><th scope="row">Desktop (Windows, macOS)</th><td>Yes, while the app runs (also when closed to the tray or in the Dock). There is no push without the app running.</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li><strong>Desktop</strong> has no push of its own: if you quit the app completely, no notifications arrive.</li><li><strong>Web</strong> needs a running browser and notifications allowed for app.geopot.eu.</li><li><strong>Android:</strong> if the system restricts the app in the background, notifications may be late. The <strong>Notifications &amp; calls</strong> screen explains how to set the battery to <strong>Unrestricted</strong>.</li><li><strong>Android 14 and later:</strong> a full-screen incoming call needs the “full-screen notifications” permission; waking the screen for a message needs the “Turn screen on” permission.</li></ul>
+<h2 id="privacy-what-is-encrypted-and-what-the-server-sees">Privacy: what is encrypted and what the server sees</h2>
+<ul><li>The gSec server sends the delivery service only <strong>the event and room IDs and the unread count</strong>, never the text or the sender, not even encrypted.</li><li>Notifications are delivered on Android by <strong>Google (FCM)</strong>, on iPhone by <strong>Apple (APNs)</strong>, on the web by your browser's push service. These services see that your device got a notification from gSec, and the device token.</li><li>A web notification only says “gSec – New message”, without content.</li><li>gSec uses no analytics and no other Google services apart from delivering notifications.</li></ul>
+<p>More: <a href="/docs/en/privacy">Privacy</a>.</p>
+<nav class="doc-pager" aria-label="Topics"><a class="prev" href="/docs/en/lora"><span>Previous</span>LoRa (gSecCore)</a><a class="all" href="/docs/en/">All topics</a><a class="next" href="/docs/en/notifications-without-google"><span>Next</span>Notifications without Google services (GrapheneOS)</a></nav>
+</main>
+<footer class="doc-foot"><a href="/docs/en/">Documentation</a> · <a href="/support">Help & contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · © 2026 gSec</footer>
+</body>
+</html>

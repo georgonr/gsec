@@ -1,0 +1,5 @@
+# GSEC: the CI Maestro suite only runs the gsec smoke test (branding + homeserver lock).
+# The upstream Element X flows (tests/**) need an account on matrix.org and are not run any more.
+appId: eu.geopot.gsec.debug
+---
+- runFlow: gsec/gsecLock.yaml

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2025 Element Creations Ltd.
+  ~ Copyright 2023 New Vector Ltd.
+  ~
+  ~ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial.
+  ~ Please see LICENSE files in the repository root for full details.
+  -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- GSEC (D87): REQUEST_IGNORE_BATTERY_OPTIMIZATIONS removed — Google Play does not allow it for chat apps that use FCM
+         (developer.android.com/training/monitoring-device-state/doze-standby#exemption-cases). -->
+    <!-- GSEC (D73): wake the screen for a new message (special app access "Turn screen on", Android 14+) -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.TURN_SCREEN_ON" />
+
+    <application>
+        <service android:name=".push.FetchPushForegroundService"
+            android:foregroundServiceType="shortService"
+            android:exported="false"
+            android:enabled="true" />
+
+        <receiver
+            android:name=".notifications.TestNotificationReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".notifications.NotificationBroadcastReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- GSEC (D72): Settings → "Upozornenia a hovory" (toggles with the real system state) -->
+        <activity
+            android:name=".gsec.GsecNotificationsCallsActivity"
+            android:exported="false"
+            android:label="gSec"
+            android:theme="@android:style/Theme.DeviceDefault.Light" />
+        <!-- GSEC (D67): Settings → Notifications → notification diagnostics. No NotificationListenerService (D83): Play Protect
+             blocks sideloaded apps that declare one. -->
+        <activity
+            android:name=".gsec.GsecNotificationDiagnosticsActivity"
+            android:exported="false"
+            android:label="gSec"
+            android:theme="@android:style/Theme.DeviceDefault.Light" />
+
+        <provider
+            android:name=".notifications.NotificationsFileProvider"
+            android:authorities="${applicationId}.notifications.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/notifications_provider_paths" />
+        </provider>
+
+    </application>
+
+</manifest>

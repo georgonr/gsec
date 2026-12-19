@@ -1,0 +1,12 @@
+[Unit]
+Description=gSec: DOCKER-USER (8080 len z Caddy) a hairpin DNAT pre hovory
+After=docker.service ufw.service
+Wants=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/gsec-firewall
+
+[Install]
+WantedBy=multi-user.target

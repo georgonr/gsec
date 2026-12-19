@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome message · gSec</title>
+<meta name="description" content="An admin sets a greeting that new members of a group, channel or community see as a card after joining.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/docs/en/welcome">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="Welcome message · gSec">
+<meta property="og:description" content="An admin sets a greeting that new members of a group, channel or community see as a card after joining.">
+<meta property="og:url" content="https://geopot.eu/docs/en/welcome">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-en.png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc docs">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-crumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a> <span aria-hidden="true">›</span> <span>Welcome message</span></nav>
+<main>
+<h1>Welcome message</h1>
+<p class="meta">An admin sets a greeting that new members of a group, channel or community see as a card after joining.</p>
+<p>A welcome message is a short text for new members – for example the group's rules or links to get started. After joining, a new member sees it as a <strong>Welcome</strong> card above the messages.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul><li>A new member sees a card with the greeting. The card is not an unread message and does not trigger a notification. They close it with <strong>Close</strong>, and the app remembers that on this device.</li><li>Other members do not see the card. Only people who joined after the message was set get the card; those who were already in the room do not.</li><li>In a community the welcome message is stored in its Announcements channel and is seen by new community members.</li></ul>
+<h2 id="where-to-find-it">Where to find it</h2>
+
+<ul><li><strong>Group or channel:</strong> details (tap the name in the header) → settings → <strong>Welcome message</strong>.</li><li><strong>Community:</strong> community overview → <strong>Welcome message</strong>.</li></ul>
+<p>Write the text in the editor (at most 1,000 characters) and choose <strong>Save</strong>.</p>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<p>It is off by default. Saving a text turns it on (“On — new members see it when they join.”); <strong>Turn off</strong> turns it off.</p>
+<h2 id="who-can-use-it">Who can use it</h2>
+<ul><li><strong>Set and turn off:</strong> admins of the group, channel or community (level 50 and above).</li><li><strong>See it:</strong> new members. There is no welcome message in direct chats.</li></ul>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table><thead><tr><th scope="col">Platform</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">iPhone</th><td>Setting it and showing the card. As an admin's device it re-sends the message to a new member only while the room is open.</td></tr><tr><th scope="row">Android</th><td>Setting it and showing the card.</td></tr><tr><th scope="row">Web</th><td>Setting it and showing the card.</td></tr><tr><th scope="row">Desktop (Windows, macOS)</th><td>Same as web.</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li>A new member does not receive the encryption keys from before they joined, so the admins' devices send the message again after they join (after a random wait of 5–60 s). <strong>The card appears only once a device of one of the admins running gSec 27.01 or later has been online after the join.</strong> On iPhone the admin must have the room open.</li><li>Older gSec versions and other Matrix apps do not show the card.</li><li>No bot or server process sends the message – the admins' devices do.</li></ul>
+<h2 id="privacy-what-is-encrypted-and-what-the-server-sees">Privacy: what is encrypted and what the server sees</h2>
+<ul><li><strong>End-to-end encrypted:</strong> the text of the welcome message, like any message.</li><li><strong>The server sees:</strong> that the room has a welcome message turned on and the ID of that event (a flag in the room state), and when and by whom it was sent (also again after a new member joins), but not its content.</li></ul>
+<nav class="doc-pager" aria-label="Topics"><a class="prev" href="/docs/en/screen-protection"><span>Previous</span>Screen protection and forwarding ban</a><a class="all" href="/docs/en/">All topics</a><a class="next" href="/docs/en/lora"><span>Next</span>LoRa (gSecCore)</a></nav>
+</main>
+<footer class="doc-foot"><a href="/docs/en/">Documentation</a> · <a href="/support">Help & contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · © 2026 gSec</footer>
+</body>
+</html>

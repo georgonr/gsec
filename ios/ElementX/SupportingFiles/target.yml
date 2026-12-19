@@ -1,0 +1,332 @@
+name: ElementX
+
+schemes:
+  ElementX:
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+    build:
+      targets:
+        ElementX:
+          - running
+          - testing
+          - profiling
+          - analyzing
+          - archiving
+    profile:
+      config: Release
+    run:
+      config: Debug
+      environmentVariables:
+        - variable: HTTPS_PROXY
+          value: localhost:9090
+          isEnabled: false
+        - variable: HTTP_PROXY
+          value: localhost:9090
+          isEnabled: false
+        - variable: UI_TESTS_SCREEN
+          value: ""
+          isEnabled: false
+        - variable: RESET_APP_SETTINGS
+          value: "true"
+          isEnabled: false
+    test:
+      config: Debug
+      gatherCoverageData: true
+      coverageTargets:
+        - ElementX
+      testPlans:
+        - path: ../../UnitTests/SupportingFiles/UnitTests.xctestplan
+          defaultPlan: true
+
+targets:
+  ElementX:
+    type: application
+    platform: iOS
+
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen:
+          UIColorName: colors/background-color
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        # GSEC: English only, whatever the phone language
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en]
+        CFBundleAllowMixedLocalizations: false
+        # GSEC (D89): iOS shows CFBundleName in the system sign-in prompt („… Wants to Use chat.geopot.eu to Sign In“)
+        CFBundleName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # GSEC: build date (YYYY-MM-DD) shown with the build number in Settings (BUILD.md "Verzovanie")
+        GSECBuildDate: $(GSEC_BUILD_DATE)
+        CFBundleURLTypes: [
+          {
+            CFBundleTypeRole: Editor,
+            CFBundleURLName: "Application",
+            CFBundleURLSchemes: [
+              $(BASE_BUNDLE_IDENTIFIER), # The app's own scheme for custom routes
+              "eu.geopot.app", # GSEC: OAuth (MAS) redirect scheme = reversed client_uri host, see AppSettings.oAuthRedirectURL
+              "matrix" # Matrix URI scheme for permalinks
+            ]
+          }
+        ]
+        UIApplicationSceneManifest: {
+          UIApplicationSupportsMultipleScenes: true
+        }
+        UISupportedInterfaceOrientations: [
+          UIInterfaceOrientationPortrait,
+          UIInterfaceOrientationPortraitUpsideDown,
+          UIInterfaceOrientationLandscapeLeft,
+          UIInterfaceOrientationLandscapeRight
+        ]
+        appGroupIdentifier: $(APP_GROUP_IDENTIFIER)
+        baseBundleIdentifier: $(BASE_BUNDLE_IDENTIFIER)
+        keychainAccessGroupIdentifier: $(KEYCHAIN_ACCESS_GROUP_IDENTIFIER)
+        # GSEC: classicApp* keys removed - no Element Classic migration (ClassicAppManager stays disabled).
+        productionAppName: $(PRODUCTION_APP_NAME)
+        isNightlyBuild: $(IS_NIGHTLY_BUILD)
+        ITSAppUsesNonExemptEncryption: false
+        NSUserActivityTypes: [
+          INSendMessageIntent,
+          INStartCallIntent,
+        ]
+        # GSEC (D94/D97): English only; en and en-US InfoPlist.strings carry the same gsec texts (Localazy no longer writes them).
+        NSCameraUsageDescription: $(APP_DISPLAY_NAME) needs camera access so you can take photos or videos and send them in a chat, and for video calls.
+        NSMicrophoneUsageDescription: $(APP_DISPLAY_NAME) needs microphone access so you can record and send voice messages and make calls.
+        NSPhotoLibraryAddUsageDescription: This lets you save images and videos to your photo library.
+        NSLocationWhenInUseUsageDescription: $(APP_DISPLAY_NAME) uses your location only when you share it in a chat yourself, once or as live sharing. It is sent only to the people in that chat, end-to-end encrypted (public channels are not encrypted).
+        # GSEC (R-2701-FIX, D135): the binary references requestAlwaysAuthorization (live location manager), so Apple
+        # requires this key (ITMS-90683); gsec itself only ever asks for While Using.
+        NSLocationAlwaysAndWhenInUseUsageDescription: $(APP_DISPLAY_NAME) uses your location only while you share it in a chat yourself. Live sharing you start keeps running in the background until its set time ends or you stop it, so the people in the chat keep seeing where you are. It is sent only to them, end-to-end encrypted (public channels are not encrypted).
+        NSFaceIDUsageDescription: Face ID is used to protect access to your account.
+        # GSEC (LORA-CORE, LORA-PHASE2): LoRa over a gSecCore / MeshCore board (companion protocol) — asked when the user
+        # first searches for a device; afterwards gsec stays connected, also in the background (bluetooth-central below)
+        NSBluetoothAlwaysUsageDescription: $(APP_DISPLAY_NAME) connects to your LoRa device over Bluetooth so LoRa messages arrive without the internet, even when $(APP_DISPLAY_NAME) is in the background.
+        # GSEC (D97): `location` only keeps a live location share running in the background after the user started it
+        # in the app (While Using permission, blue indicator); without an active share gsec requests no locations.
+        UIBackgroundModes: [
+          audio,
+          fetch,
+          processing,
+          voip,
+          location,
+          # GSEC (LORA-PHASE2): LoRa messages from the board while gsec is in the background (spec §11.1).
+          bluetooth-central
+        ]
+        # GSEC: task identifiers renamed to the gsec bundle id, must match AppSettings.
+        BGTaskSchedulerPermittedIdentifiers: [
+          eu.geopot.gsec.background.refresh,
+          eu.geopot.gsec.background.search-backfill
+        ]
+        UTExportedTypeDeclarations:
+        - UTTypeConformsTo: [public.text]
+          UTTypeDescription: Mention Pills
+          UTTypeIdentifier: $(PILLS_UT_TYPE_IDENTIFIER)
+        CFBundleDocumentTypes:
+        - CFBundleTypeName: Mention Pills
+          CFBundleTypeRole: Viewer
+          LSHandlerRank: Owner
+          LSItemContentTypes: $(PILLS_UT_TYPE_IDENTIFIER)
+        LSSupportsOpeningDocumentsInPlace: false
+
+    entitlements:
+      path: ElementX.entitlements
+      properties:
+        aps-environment: development
+        # GSEC: Element's domains replaced. Universal links only work once app.geopot.eu serves an
+        # apple-app-site-association file listing <TEAM_ID>.eu.geopot.gsec (see docs/decisions/ios.md).
+        com.apple.developer.associated-domains:
+        - applinks:app.geopot.eu
+        - applinks:geopot.eu # GSEC (D111): gsec links https://geopot.eu/u/… and /r/… (AASA on geopot.eu)
+        # - applinks:localhost?mode=developer # developer mode only works with https (but self-signed is fine).
+        com.apple.developer.usernotifications.communication: true
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups:
+        - $(APP_GROUP_IDENTIFIER) # GSEC: classic app group removed
+        com.apple.security.network.client: true
+        keychain-access-groups:
+        - $(KEYCHAIN_ACCESS_GROUP_IDENTIFIER) # GSEC: classic keychain group removed
+
+    settings:
+      base:
+        PRODUCT_NAME: $(APP_NAME)
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_IDENTIFIER)
+        MARKETING_VERSION: $(MARKETING_VERSION)
+        CURRENT_PROJECT_VERSION: $(CURRENT_PROJECT_VERSION)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEVELOPMENT_TEAM: $(DEVELOPMENT_TEAM)
+        SWIFT_OBJC_BRIDGING_HEADER: ElementX/SupportingFiles/ElementX-Bridging-Header.h
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: GeneratedInterface-Swift.h
+        PILLS_UT_TYPE_IDENTIFIER: $(BASE_BUNDLE_IDENTIFIER).pills
+        DEVELOPMENT_ASSET_PATHS: Components/DevelopmentAssets/Media
+        SWIFT_VERSION: 6
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        OTHER_SWIFT_FLAGS:
+        - "-DIS_MAIN_APP"
+
+    preBuildScripts:
+    - name: 🛠 SwiftGen
+      runOnlyWhenInstalling: false
+      basedOnDependencyAnalysis: false
+      shell: /bin/sh
+      script: |
+        export PATH="$PATH:/opt/homebrew/bin"
+        if which swiftgen >/dev/null; then
+            swiftgen config run --config Tools/SwiftGen/swiftgen-config.yml
+        else
+            echo "warning: SwiftGen not installed, download from https://github.com/SwiftGen/SwiftGen"
+        fi
+    - name: 🧙 Sourcery - Generate mocks
+      runOnlyWhenInstalling: false
+      basedOnDependencyAnalysis: false
+      shell: /bin/sh
+      script: |
+        export PATH="$PATH:/opt/homebrew/bin"
+        if which sourcery >/dev/null; then
+            sourcery --config Tools/Sourcery/AutoMockableConfig.yml
+        else
+            echo "warning: Sourcery not installed, run swift run tools setup-project"
+        fi
+
+    - name: 🧙 Sourcery - Generate preview tests
+      runOnlyWhenInstalling: false
+      basedOnDependencyAnalysis: false
+      shell: /bin/sh
+      script: |
+        export PATH="$PATH:/opt/homebrew/bin"
+        if which sourcery >/dev/null; then
+            sourcery --config Tools/Sourcery/PreviewTestsConfig.yml
+        else
+            echo "warning: Sourcery not installed, run swift run tools setup-project"
+        fi
+        
+    - name: 🧙 Sourcery - Generate Accessibility Tests
+      runOnlyWhenInstalling: false
+      basedOnDependencyAnalysis: false
+      shell: /bin/sh
+      script: |
+        export PATH="$PATH:/opt/homebrew/bin"
+        if which sourcery >/dev/null; then
+            sourcery --config Tools/Sourcery/TestablePreviewsDictionary.yml
+            sourcery --config Tools/Sourcery/AccessibilityTests.yml
+        else
+            echo "warning: Sourcery not installed, run swift run tools setup-project"
+        fi
+
+    postBuildScripts:
+    - name: ⚠️ SwiftLint
+      runOnlyWhenInstalling: false
+      basedOnDependencyAnalysis: false
+      shell: /bin/sh
+      script: |
+        export PATH="$PATH:/opt/homebrew/bin"
+        if which swiftlint >/dev/null; then
+            swiftlint
+        else
+            echo "warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint"
+        fi
+    - name: 🧹 SwiftFormat
+      runOnlyWhenInstalling: false
+      basedOnDependencyAnalysis: false
+      shell: /bin/sh
+      script: |
+        export PATH="$PATH:/opt/homebrew/bin"
+        if which swiftformat >/dev/null; then
+            swiftformat --lint --lenient "$PROJECT_DIR"
+        else
+            echo "warning: SwiftFormat not installed, download from https://github.com/nicklockwood/SwiftFormat"
+        fi
+
+    dependencies:
+    - target: NSE
+    - target: ShareExtension
+    - target: MatrixRustSDKMocks
+    # GSEC (LORA-CORE): LoRa over gSecCore (MeshCore companion, BLE)
+    - package: GSecCore
+      product: GSecCoreKit
+    - package: GSecCore
+      product: GSecCoreUI
+    # GSEC (D111): gsec links
+    - package: GsecLinks
+    # GSEC (R-2701-IOS F): call diagnostics (shared with the NSE)
+    - package: GsecCallDiagnostics
+    # GSEC (L2c): gsec lab content (round video, voice trim, checklists)
+    - package: GsecContent
+    # GSEC (L2-B): folders, saved messages, no forwarding
+    - package: GsecOrganize
+    # GSEC (L2-A): gsec lab — channels and topics
+    - package: GsecRooms
+    # GSEC (R-2701): communities, welcome message, forwarding with source
+    - package: GsecCommunities
+    # GSEC (L2-D): gsec lab tools
+    - package: GsecTools
+    # GSEC (L2-E): gsec lab — clear history
+    - package: GsecHistory
+    # GSEC (L2-F): gsec lab — custom contact names
+    - package: GsecContacts
+    - package: MatrixRustSDK
+      embed: true
+    - package: Compound
+    - package: BuildExtensions
+      product: Macros
+    - package: Algorithms
+    - package: AsyncAlgorithms
+    - package: AnalyticsEvents
+    - package: Collections
+    - package: DeviceKit
+    - package: EmbeddedElementCall
+    - package: KeychainAccess
+    - package: Kingfisher
+    - package: KZFileWatchers
+    - package: LoremSwiftum
+    - package: LRUCache
+    - package: Mantis
+    - target: MapLibreInterface
+      embed: true
+    # Embedded but not linked, dlopen'd on first map use
+    - target: MapLibreShim
+      link: false
+      embed: true
+    # The app just embeds the framework so it's in the bundle for the shim's load 
+    # command to resolve against.
+    - framework: ../../MapLibre.framework
+      implicit: true
+      link: false
+      embed: true
+    - package: ElementCall
+      product: ElementCall
+    - package: PostHog
+    - package: SwiftState
+    - package: GZIP
+    - package: Sentry
+      product: Sentry-Static
+    - package: Version
+    - package: Emojibase
+    - package: WysiwygComposer
+    - package: SwiftOGG
+    - package: SwiftSoup
+    - package: SwiftFlow
+      product: Flow
+    - package: DSWaveformImage
+      product: DSWaveformImageViews
+
+    sources:
+    - path: ../Sources
+      excludes:
+        - Other/Extensions/XCTestCase.swift
+        - Other/Extensions/XCUIElement.swift
+    - path: ../../Components/Secrets/Secrets.swift
+    - path: ../Resources
+    - path: ../SupportingFiles
+    - path: ../../Tools/Scripts/Templates/SimpleScreenExample/ElementX
+    - path: ../../Components/DevelopmentAssets/Media
+    
+    # This is required for testing purposes... The problem with unit tests is that if you
+    # try to `@testable import NSE` you can only get the definition of files, but due to a
+    # limitation in how they work, they can only compile files that are part of the main test
+    # target, so linking will fail. The solution is to just have the main app to reference the
+    # extension code, and test it directly.
+    - path: ../../NSE/Sources

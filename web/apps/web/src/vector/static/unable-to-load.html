@@ -1,0 +1,177 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<head>
+    <style type="text/css">
+        /* By default, hide the custom IS stuff - enabled in JS */
+        #custom_is,
+        #is_url {
+            display: none;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            background: #f9fafb;
+            max-width: 680px;
+            margin: auto;
+            font-family:
+                -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+                "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+        }
+
+        .mx_Button {
+            border: 0;
+            border-radius: 4px;
+            font-size: 18px;
+            margin-left: 4px;
+            margin-right: 4px;
+            min-width: 80px;
+            background-color: #03b381;
+            color: #fff;
+            cursor: pointer;
+            padding: 12px 22px;
+            word-break: break-word;
+            text-decoration: none;
+        }
+
+        .mx_Center {
+            justify-content: center;
+        }
+
+        .mx_ClearDecoration {
+            text-decoration: none !important;
+        }
+
+        .mx_HomePage_header {
+            color: #2e2f32;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mx_HomePage h3 {
+            margin-top: 30px;
+        }
+
+        .mx_HomePage_col {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .mx_HomePage_row {
+            flex: 1 1 0;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        .mx_HomePage_logo {
+            margin-right: 20px;
+            margin-top: -10px;
+        }
+
+        .mx_HomePage_container {
+            display: block !important;
+            margin: 10px 20px;
+        }
+
+        .mx_HomePage_errorContainer {
+            display: none; /* shown in JS if needed */
+            margin: 20px;
+            border: 1px solid red;
+            background-color: #ffb9b9;
+            padding: 5px;
+        }
+
+        .mx_HomePage_container h1,
+        .mx_HomePage_container h2,
+        .mx_HomePage_container h3,
+        .mx_HomePage_container h4 {
+            font-weight: 600;
+            margin-bottom: 32px;
+        }
+
+        .mx_Spacer {
+            margin-top: 24px;
+        }
+
+        .mx_FooterLink {
+            color: ##0dbd8b;
+            text-decoration: none;
+        }
+
+        .mx_Subtext {
+            font-size: 14px;
+        }
+
+        .mx_SubtextTop {
+            margin-top: 32px;
+        }
+
+        @media screen and (max-width: 1120px) {
+            body {
+                font-size: 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            h4 {
+                font-size: 16px;
+            }
+
+            .mx_Button {
+                font-size: 18px;
+                padding: 14px 28px;
+            }
+
+            .mx_HomePage_header {
+                justify-content: left;
+            }
+
+            .mx_Spacer {
+                margin-top: 24px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="mx_HomePage_errorContainer">
+        <!-- populated by JS if needed -->
+    </div>
+
+    <div class="mx_HomePage_container">
+        <div class="mx_HomePage_header">
+            <span class="mx_HomePage_logo">
+                <!-- GSEC: gSec logo instead of the Element logo -->
+                <svg width="42" height="42" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="160" height="160" rx="36" fill="#0F172A" />
+                    <rect x="30" y="38" width="13" height="84" rx="6.5" fill="#38BDF8" />
+                    <rect x="53" y="52" width="13" height="56" rx="6.5" fill="#FFFFFF" />
+                    <rect x="76" y="64" width="13" height="32" rx="6.5" fill="#FFFFFF" fill-opacity="0.72" />
+                    <rect x="99" y="72" width="13" height="16" rx="6.5" fill="#FFFFFF" fill-opacity="0.45" />
+                    <rect x="122" y="76" width="13" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.22" />
+                </svg>
+            </span>
+            <h1>Unable to load</h1>
+        </div>
+        <div class="mx_HomePage_col">
+            <div class="mx_HomePage_row">
+                <div>
+                    <h2 id="step1_heading">gSec can't load</h2>
+                    <p>Something went wrong and gSec was unable to load.</p>
+                </div>
+            </div>
+        </div>
+        <div class="mx_HomePage_row mx_Center mx_Spacer">
+            <p class="mx_Spacer">
+                <a href="https://app.geopot.eu" target="_blank" class="mx_FooterLink"> Go to app.geopot.eu </a>
+            </p>
+        </div>
+    </div>
+</body>

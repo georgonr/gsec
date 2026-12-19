@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desktop and web · gSec</title>
+<meta name="description" content="gSec in the browser at app.geopot.eu and as an app for Windows and macOS – what works the same as on the phone and what differs.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/docs/en/desktop-web">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="Desktop and web · gSec">
+<meta property="og:description" content="gSec in the browser at app.geopot.eu and as an app for Windows and macOS – what works the same as on the phone and what differs.">
+<meta property="og:url" content="https://geopot.eu/docs/en/desktop-web">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-en.png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc docs">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-crumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a> <span aria-hidden="true">›</span> <span>Desktop and web</span></nav>
+<main>
+<h1>Desktop and web</h1>
+<p class="meta">gSec in the browser at app.geopot.eu and as an app for Windows and macOS – what works the same as on the phone and what differs.</p>
+<p>You can use gSec in the browser at <a href="https://app.geopot.eu/" rel="noopener">app.geopot.eu</a> and in the desktop app for Windows and macOS. It is the same account and the same chats as on your phone.</p>
+
+<h2 id="what-it-does">What it does</h2>
+<ul><li>Chats, groups, channels, communities, threads and topics, calls and screen sharing.</li><li>Round videos, voice messages (including trimming), checklists, Saved, folders and scheduled messages.</li><li>Message search, also in encrypted chats.</li><li>Signing in a new phone with a QR code (<strong>Link new device</strong>).</li></ul>
+<h2 id="where-to-find-it">Where to find it</h2>
+<ul><li><strong>Web:</strong> <a href="https://app.geopot.eu/" rel="noopener">app.geopot.eu</a> in Chrome, Edge, Firefox or Safari.</li><li><strong>Desktop:</strong> the installers for Windows (MSI and EXE) and macOS (DMG) are at <a href="https://app.geopot.eu/download/" rel="noopener">app.geopot.eu/download</a>. See <a href="/docs/en/install">Installation and updates</a>.</li><li>Navigation: the left panel with Home and communities, and the chat list next to it.</li></ul>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<ul><li>Sign in with your account name and password on the gSec sign-in page. Then confirm the new device with another device or your recovery key (see <a href="/docs/en/verification">Device verification and key backup</a>).</li><li>Sign out: <strong>Settings → Account → Remove this device</strong>.</li><li>The desktop app can keep running in the tray after you close the window and start when you log in to the computer; set this in <strong>Settings → Notifications &amp; calls</strong>.</li></ul>
+<h2 id="who-can-use-it">Who can use it</h2>
+<p>Anyone with a gSec account. The web needs no installation.</p>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table><thead><tr><th scope="col">Platform</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">iPhone</th><td>Use the app from the App Store.</td></tr><tr><th scope="row">Android</th><td>Use the app from Google Play or the APK.</td></tr><tr><th scope="row">Web</th><td>Yes, app.geopot.eu.</td></tr><tr><th scope="row">Desktop (Windows, macOS)</th><td>Yes. macOS: signed and notarized app (Intel and Apple silicon). Windows: the installer is not code-signed yet, so Windows may show a warning when installing.</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li><strong>Scheduled messages in encrypted chats</strong> wait in the browser or app and are sent only while gSec is open. The web and desktop do not send them in the background; the app tells you so. In unencrypted chats the server sends them.</li><li><strong>Notifications:</strong> the web through Web Push while the browser runs; the desktop only while the app runs (see <a href="/docs/en/notifications">Notifications</a>).</li><li><strong>Round videos</strong> cannot be recorded in Firefox, only played.</li><li><strong>Desktop updates</strong> are not installed automatically: after starting and once a day the app checks for a new version and notifies you with a link to the download page.</li><li>LoRa is not available on the web or desktop.</li><li>Screen protection: the desktop app blocks screenshots of the window during a protected chat; the web cannot, it only shows a notice.</li></ul>
+<h2 id="privacy-what-is-encrypted-and-what-the-server-sees">Privacy: what is encrypted and what the server sees</h2>
+<ul><li>Encryption keys and your sign-in are stored in the browser or in the app on your computer.</li><li><strong>Search:</strong> the index is only in your browser (IndexedDB); every entry is encrypted (AES-GCM) with a key that cannot be exported from the browser. It is deleted when you sign out. The desktop app has its own encrypted index.</li><li>The server sees the same as with a phone: metadata, not the content of encrypted messages. See <a href="/docs/en/privacy">Privacy</a>.</li><li>The site uses no advertising or analytics cookies.</li></ul>
+<nav class="doc-pager" aria-label="Topics"><a class="prev" href="/docs/en/notifications-without-google"><span>Previous</span>Notifications without Google services (GrapheneOS)</a><a class="all" href="/docs/en/">All topics</a><a class="next" href="/docs/en/install"><span>Next</span>Installation and updates</a></nav>
+</main>
+<footer class="doc-foot"><a href="/docs/en/">Documentation</a> · <a href="/support">Help & contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · © 2026 gSec</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GSEC (ENGLISH-ONLY, b4): gSec ships English only (app/build.gradle.kts localeFilters). Upstream generated this file
+     with importSupportedLocalesFromLocalazy.py; do not regenerate it. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en"/>
+</locale-config>

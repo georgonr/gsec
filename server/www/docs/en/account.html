@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account and sign-in · gSec</title>
+<meta name="description" content="Creating an account, signing in through the gSec server, signing in a new device with a QR code, changing the password, app lock and deleting the account.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/docs/en/account">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="Account and sign-in · gSec">
+<meta property="og:description" content="Creating an account, signing in through the gSec server, signing in a new device with a QR code, changing the password, app lock and deleting the account.">
+<meta property="og:url" content="https://geopot.eu/docs/en/account">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-en.png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc docs">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-crumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a> <span aria-hidden="true">›</span> <span>Account and sign-in</span></nav>
+<main>
+<h1>Account and sign-in</h1>
+<p class="meta">Creating an account, signing in through the gSec server, signing in a new device with a QR code, changing the password, app lock and deleting the account.</p>
+<p>A gSec account looks like <code>@name:geopot.eu</code>. It is created and managed on our server's sign-in page (chat.geopot.eu/auth), which the apps open in the system browser or in an in-app browser window.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul><li><strong>Creating an account:</strong> anyone aged 18 or over picks an account name and a password, passes the hCaptcha check and confirms their age and the <a href="/terms">Terms</a>. No e-mail is required.</li><li><strong>Signing in:</strong> account name and password on the gSec server page. The first sign-in on a new device has to be confirmed (see <a href="/docs/en/verification">Device verification and key backup</a>).</li><li><strong>Sign-in with a QR code:</strong> on a signed-in web or desktop app choose <strong>Link new device</strong> and a QR code appears; on the new phone choose <strong>Sign in with QR code</strong> and scan it. Then you copy a two-digit code and approve the access on the server page. You have 5 minutes for the whole procedure.</li><li><strong>Account management:</strong> change the password, see the signed-in devices and sign them out, delete the account.</li><li><strong>App lock</strong> (iPhone and Android): a PIN, optionally with Face ID or a fingerprint.</li></ul>
+<h2 id="where-to-find-it">Where to find it</h2>
+
+<ul><li><strong>iPhone and Android:</strong> Settings → <strong>Manage account &amp; devices</strong> opens the account page on the server. The app lock is in the settings under <strong>Screen lock</strong>.</li><li><strong>Web and desktop:</strong> Settings → <strong>Account</strong> → <strong>Manage account</strong>. To sign in another device: <strong>Link new device</strong>.</li><li>The account page is also available directly at <a href="https://chat.geopot.eu/auth/account/" rel="noopener">chat.geopot.eu/auth/account</a>.</li></ul>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<p>The account exists until you delete it. The app lock is off by default; turn it on in the settings. To sign a device out, remove it in the settings (<strong>Remove this device</strong>) or sign it out on the account page.</p>
+<p><strong>Deleting the account:</strong> Settings → <strong>Manage account &amp; devices</strong> → <strong>Delete account</strong> → confirm. The full procedure, including an e-mail request without signing in, is at <a href="/delete-account">geopot.eu/delete-account</a>. A deleted account cannot be restored and its name cannot be used again.</p>
+<h2 id="who-can-use-it">Who can use it</h2>
+<p>Anyone aged 18 or over. If you forget your password, the server admin can set a new one on request via <a href="/support">Help and contact</a>; older encrypted messages, however, nobody can restore without the recovery key.</p>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table><thead><tr><th scope="col">Platform</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">iPhone</th><td>Sign-up, sign-in and QR sign-in; app lock with Face ID.</td></tr><tr><th scope="row">Android</th><td>Sign-up, sign-in and QR sign-in; app lock with fingerprint.</td></tr><tr><th scope="row">Web</th><td>Sign-up, sign-in; shows the QR code to sign in another device. No app lock.</td></tr><tr><th scope="row">Desktop (Windows, macOS)</th><td>Same as web; sign-in happens in the system browser. No app lock.</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li>People cannot be searched by part of a name and the member list cannot be browsed; you find them only by their exact account name.</li><li>Only a few accounts can be created from one IP address in a short time (abuse protection).</li><li>QR sign-in must be completed within 5 minutes.</li><li>Bulk or automated account creation is forbidden by the Terms.</li></ul>
+<h2 id="privacy-what-is-encrypted-and-what-the-server-sees">Privacy: what is encrypted and what the server sees</h2>
+<ul><li>The server stores your account name, display name, avatar, password (only as a hash), the list of your devices and IP addresses at sign-in. An e-mail address only if you add one.</li><li>The hCaptcha check at sign-up processes your IP address and browser data (details in the <a href="/privacy">Privacy Policy</a>).</li><li>When the account is deleted, the profile is erased. Messages others have already received stay with them; in encrypted chats the server holds them only encrypted.</li></ul>
+<nav class="doc-pager" aria-label="Topics"><a class="prev" href="/docs/en/first-steps"><span>Previous</span>First steps</a><a class="all" href="/docs/en/">All topics</a><a class="next" href="/docs/en/verification"><span>Next</span>Device verification and key backup</a></nav>
+</main>
+<footer class="doc-foot"><a href="/docs/en/">Documentation</a> · <a href="/support">Help & contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · © 2026 gSec</footer>
+</body>
+</html>

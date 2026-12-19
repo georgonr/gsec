@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notifications without Google services (GrapheneOS) · gSec</title>
+<meta name="description" content="How gSec delivers messages and calls on Android without Google services (for example GrapheneOS) through gSec&#x27;s own push server.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/docs/en/notifications-without-google">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="Notifications without Google services (GrapheneOS) · gSec">
+<meta property="og:description" content="How gSec delivers messages and calls on Android without Google services (for example GrapheneOS) through gSec&#x27;s own push server.">
+<meta property="og:url" content="https://geopot.eu/docs/en/notifications-without-google">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-en.png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc docs">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-crumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a> <span aria-hidden="true">›</span> <span>Notifications without Google services (GrapheneOS)</span></nav>
+<main>
+<h1>Notifications without Google services (GrapheneOS)</h1>
+<p class="meta">How gSec delivers messages and calls on Android without Google services (for example GrapheneOS) through gSec&#x27;s own push server.</p>
+<p>On a phone with Google services gSec delivers notifications through Google (FCM). On a phone <strong>without Google services</strong> – for example GrapheneOS, LineageOS without microG, or a phone where you turned Google services off – they are delivered by <strong>gSec push</strong>: the app keeps one encrypted connection to gSec's own push server. You don't need to install anything else (no ntfy or other app).</p>
+<h2 id="what-it-does">What it does</h2>
+<ul><li>Delivers notifications for new messages, mentions and invites, even when the phone is locked and the app is closed.</li><li>An incoming call rings full-screen, just like with Google services.</li><li>Verifying a new device works the same as with Google services.</li></ul>
+<h2 id="where-to-find-it">Where to find it</h2>
+<ul><li><strong>Settings → Notifications → Advanced settings → Notification delivery</strong>: <strong>Google (FCM)</strong> or <strong>gSec push (without Google services)</strong>.</li><li><strong>Settings → Notifications → Troubleshoot notifications</strong> – tests the connection to the push server and the registration on the gSec server, and sends a test notification.</li><li>A silent, persistent <strong>"Notification connection"</strong> notification in the shade is the connection to the push server.</li></ul>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<ul><li>Nothing to turn on: if the phone has no Google services, gSec push is chosen automatically when you sign in or start the app. If it has them, Google (FCM) is used.</li><li>You can switch by hand in <strong>Settings → Notifications → Advanced settings → Notification delivery</strong> (for example to use gSec push on a phone with Google services).</li><li>For reliable delivery set <strong>Apps → gSec → Battery → Unrestricted</strong> in the system settings.</li><li>To turn it off, disable gSec notifications in the system settings; signing out also closes the connection.</li></ul>
+<h2 id="who-can-use-it">Who can use it</h2>
+<p>Every gSec user on Android (the app from app.geopot.eu/download and from Google Play). It isn't used on iPhone, web or desktop – there Apple, the browser or the running app deliver notifications.</p>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table><thead><tr><th scope="col">Platform</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Android without Google services (GrapheneOS etc.)</th><td>Yes, gSec push (chosen automatically). Tested on a Pixel 8 with GrapheneOS.</td></tr><tr><th scope="row">Android with Google services</th><td>Google (FCM) automatically; gSec push can be turned on by hand.</td></tr><tr><th scope="row">iPhone, web, desktop</th><td>No (not needed).</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li>The app keeps a permanent connection, so a silent "Notification connection" notification stays in the shade; battery use is small but a bit higher than with FCM.</li><li>If the system restricts the app in the background (battery "Optimised" or "Restricted"), notifications may be delayed.</li><li>Without internet no notifications arrive; once you're back online, those from the last 24 hours are delivered.</li></ul>
+<h2 id="privacy-what-is-encrypted-and-what-the-server-sees">Privacy: what is encrypted and what the server sees</h2>
+<ul><li>The gSec push server runs on the same gSec server in the EU as the rest of the service. Neither Google nor any other third party is in the path.</li><li>The server gets the same data Google gets with FCM: <strong>event and room identifiers, the unread count, a random device identifier (topic) and the time</strong>. It never sees message text, names or the sender; for a call it sees the room ID and the caller's Matrix ID.</li><li>Notifications wait on the server for at most 24 hours (in case the phone is offline). The connection is encrypted (HTTPS); the server sees the phone's IP address as with any connection.</li><li>Only a device that knows the random topic can receive its notifications; only the gSec server can send to it.</li></ul>
+<p>More: <a href="/docs/en/notifications">Notifications</a>, <a href="/docs/en/privacy">Privacy</a>.</p>
+<nav class="doc-pager" aria-label="Topics"><a class="prev" href="/docs/en/notifications"><span>Previous</span>Notifications</a><a class="all" href="/docs/en/">All topics</a><a class="next" href="/docs/en/desktop-web"><span>Next</span>Desktop and web</a></nav>
+</main>
+<footer class="doc-foot"><a href="/docs/en/">Documentation</a> · <a href="/support">Help & contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · © 2026 gSec</footer>
+</body>
+</html>

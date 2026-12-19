@@ -1,0 +1,44 @@
+# gSec (geopot.eu) — VM geopod-vm 10.10.10.104, nginx vo VM na :8080 (len HTTP; TLS a certifikáty robí tento Caddy).
+# Kópia v repe: server/geopot/host/geopot.caddy. Aktivácia (až s DNS): mv geopot.caddy.disabled geopot.caddy,
+#   caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy
+# Bezpečnostné hlavičky (HSTS, CSP, X-Frame-Options…), CORS, .well-known, presmerovanie www → geopot.eu a limity
+# jednotlivých ciest nastavuje nginx vo VM rovnako ako na geopot.eu — Caddy ich len prepúšťa.
+# Hovory idú mimo Caddy: TURN 3478 tcp+udp (+ relay 49160-49259/udp) a LiveKit 7881/tcp, 7882/udp cez DNAT
+# v /etc/nftables.conf (tabuľka geohub_nat).
+
+(geopot_accesslog) {
+	log {
+		output file /var/log/caddy/geopot-access.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+		format filter {
+			# UnifiedPush témy (/_gsec/up/<token>) a query (napr. ?access_token) sa nelogujú
+			request>uri regexp "^(/_gsec/up/)[^?]*|\?.*$" "${1}<skryté>"
+			request>headers>Authorization delete
+			request>headers>Cookie delete
+			request>headers>Referer delete
+			wrap json
+		}
+	}
+}
+
+(geopot_proxy) {
+	# = client_max_body_size 100M v nginx (Synapse médiá); menšie limity jednotlivých ciest drží nginx
+	request_body {
+		max_size 100MB
+	}
+	# websockety (LiveKit /livekit/sfu, ntfy /_gsec/up/…/ws) Caddy prepúšťa sám; flush_interval -1 = bez bufferovania
+	# pre SSE a JSON streamy ntfy (nginx: proxy_buffering off). Časový limit odpovede nie je (nginx má 3 h pre ntfy).
+	reverse_proxy 10.10.10.104:8080 {
+		flush_interval -1
+		transport http {
+			dial_timeout 10s
+		}
+	}
+}
+
+geopot.eu, www.geopot.eu, chat.geopot.eu, app.geopot.eu, call.geopot.eu {
+	import geopot_accesslog
+	import geopot_proxy
+}

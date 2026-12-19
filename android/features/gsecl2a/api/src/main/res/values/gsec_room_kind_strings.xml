@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GSEC (NAV b71): the room kind icon after a room name in the room list (content descriptions, as on iPhone). -->
+<resources>
+    <string name="gsec_kind_channel">Channel</string>
+    <string name="gsec_kind_discussion">Channel discussion</string>
+    <string name="gsec_kind_topics">Group with topics</string>
+</resources>

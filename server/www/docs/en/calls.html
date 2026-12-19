@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calls · gSec</title>
+<meta name="description" content="Voice and video calls one-to-one and in groups, encrypted between devices, through gSec&#x27;s own call server.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/docs/en/calls">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gSec">
+<meta property="og:title" content="Calls · gSec">
+<meta property="og:description" content="Voice and video calls one-to-one and in groups, encrypted between devices, through gSec&#x27;s own call server.">
+<meta property="og:url" content="https://geopot.eu/docs/en/calls">
+<meta property="og:image" content="https://geopot.eu/assets/img/og-en.png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc docs">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-crumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a> <span aria-hidden="true">›</span> <span>Calls</span></nav>
+<main>
+<h1>Calls</h1>
+<p class="meta">Voice and video calls one-to-one and in groups, encrypted between devices, through gSec&#x27;s own call server.</p>
+<p>gSec does voice and video calls with one person and in groups. Calls go through gSec's own call server (call.geopot.eu), not through third-party services.</p>
+
+<h2 id="what-it-does">What it does</h2>
+<ul><li><strong>Voice and video calls</strong> in a direct chat and in a group.</li><li><strong>Group calls:</strong> every member of the group can join.</li><li><strong>Screen sharing</strong> on the web and in the desktop app.</li><li>Calls also work on networks that block UDP: the connection falls back to TCP or to TURN on port 443.</li><li><strong>Incoming calls</strong> ring like ordinary phone calls, even when the phone is locked (iPhone through CallKit, Android full screen).</li></ul>
+<h2 id="where-to-find-it">Where to find it</h2>
+<ul><li>The header of a chat or group has voice and video call icons.</li><li>An ongoing group call shows in the chat; join it with <strong>Join</strong>.</li><li>Ringing and permission settings: <strong>Settings → Notifications &amp; calls</strong> (see <a href="/docs/en/notifications">Notifications</a>).</li></ul>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<ul><li>Calls are always available; there is nothing to turn on.</li><li>On your first call the app asks for microphone access, and for video also for camera access.</li><li>If you do not want calls from a chat to ring, mute that chat's notifications.</li><li><strong>Android:</strong> for an incoming call to show on the whole locked screen, “full-screen notifications” must be allowed. gSec tells you and opens the right system setting directly.</li></ul>
+<h2 id="who-can-use-it">Who can use it</h2>
+<p>Every participant of a direct chat and every member of a group. By default the gSec server lets every member of a room join its call.</p>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table><thead><tr><th scope="col">Platform</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">iPhone</th><td>Yes, voice and video; incoming calls through CallKit.</td></tr><tr><th scope="row">Android</th><td>Yes, voice and video; incoming calls full screen even when the phone is locked. It cannot share its own screen, but it shows others' screen sharing.</td></tr><tr><th scope="row">Web</th><td>Yes, voice, video and screen sharing while the tab is open.</td></tr><tr><th scope="row">Desktop (Windows, macOS)</th><td>Yes, voice, video and screen sharing.</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li><strong>Android</strong> has no screen sharing button (a limitation of the call component from the upstream Element project).</li><li><strong>Android:</strong> without the “full-screen notifications” permission, an incoming call on a locked phone shows only as a notification.</li><li><strong>Web:</strong> an incoming call rings only while gSec is open in the browser; otherwise you get at most a notification without content.</li><li><strong>iPhone:</strong> a call between two people rings even when the app is closed and the phone is locked, from version 27.01.0 (build 16). The server then sends the iPhone Apple's system wake-up for calls (PushKit), which carries only the room, the caller's display name and whether it is a voice or video call – never message content. Group calls do not ring; they arrive as a notification. If the caller hangs up before you answer, the iPhone may keep ringing for a while (at most 45 seconds).</li></ul>
+<h2 id="privacy-what-is-encrypted-and-what-the-server-sees">Privacy: what is encrypted and what the server sees</h2>
+<ul><li>Audio and video are <strong>encrypted between devices</strong> (every participant has their own keys) and in transit (DTLS-SRTP). Calls are not recorded.</li><li>The call server (LiveKit at call.geopot.eu) sees who joined a call, when and from which IP address, not the content.</li><li>The gSec server sees that a call is going on in a chat and who is in it (the call state in the room).</li></ul>
+<p>More: <a href="/docs/en/privacy">Privacy</a>.</p>
+<nav class="doc-pager" aria-label="Topics"><a class="prev" href="/docs/en/threads"><span>Previous</span>Threads and topics</a><a class="all" href="/docs/en/">All topics</a><a class="next" href="/docs/en/round-video"><span>Next</span>Round videos</a></nav>
+</main>
+<footer class="doc-foot"><a href="/docs/en/">Documentation</a> · <a href="/support">Help & contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · © 2026 gSec</footer>
+</body>
+</html>

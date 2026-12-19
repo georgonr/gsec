@@ -1,0 +1,7 @@
+"NSCameraUsageDescription" = "gSec needs camera access so you can take photos or videos and send them in a chat, and for video calls.";
+"NSFaceIDUsageDescription" = "Face ID is used to protect access to your account.";
+"NSLocationWhenInUseUsageDescription" = "gSec uses your location only when you share it in a chat yourself, once or as live sharing. It is sent only to the people in that chat, end-to-end encrypted (public channels are not encrypted).";
+"NSMicrophoneUsageDescription" = "gSec needs microphone access so you can record and send voice messages and make calls.";
+"NSPhotoLibraryAddUsageDescription" = "This lets you save images and videos to your photo library.";
+"NSBluetoothAlwaysUsageDescription" = "gSec connects to your LoRa device over Bluetooth so LoRa messages arrive without the internet, even when gSec is in the background.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "gSec uses your location only while you share it in a chat yourself. Live sharing you start keeps running in the background until its set time ends or you stop it, so the people in the chat keep seeing where you are. It is sent only to them, end-to-end encrypted (public channels are not encrypted).";

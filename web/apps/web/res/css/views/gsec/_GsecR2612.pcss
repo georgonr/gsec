@@ -1,0 +1,417 @@
+/*
+Copyright 2026 MACET, s.r.o. (gsec)
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only OR LicenseRef-Element-Commercial
+Please see LICENSE files in the repository root for full details.
+*/
+
+/* GSEC (R-2612): round videos, GIF picker, scheduled messages, search, clear history, custom names, voice trim */
+
+.gsec_hint {
+    color: var(--cpd-color-text-secondary);
+    font: var(--cpd-font-body-sm-regular);
+}
+
+.gsec_error {
+    color: var(--cpd-color-text-critical-primary);
+}
+
+/* L2-06: a round video is a circle (MSC4546 info.circle / eu.geopot.gsec.round_video) */
+.gsec_RoundVideo .mx_MVideoBody_container {
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    max-width: 240px;
+    max-height: 240px;
+}
+
+.gsec_RoundVideo video {
+    border-radius: 50%;
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+}
+
+.gsec_RoundVideoDialog {
+    text-align: center;
+}
+
+.gsec_RoundVideo_circle {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--cpd-color-bg-subtle-secondary);
+    display: block;
+    margin: 0 auto var(--cpd-space-4x);
+}
+
+.gsec_RoundVideo_mirrored {
+    transform: scaleX(-1);
+}
+
+.gsec_RoundVideo_record {
+    padding: var(--cpd-space-3x) var(--cpd-space-6x);
+    border-radius: 999px;
+    background: var(--cpd-color-bg-action-primary-rest);
+    color: var(--cpd-color-text-on-solid-primary);
+    user-select: none;
+    touch-action: none;
+}
+
+.gsec_RoundVideo_record_on {
+    background: var(--cpd-color-bg-critical-primary);
+}
+
+/* L2-07 */
+.gsec_VoiceTrim_waveform {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 48px;
+    margin: var(--cpd-space-3x) 0;
+}
+
+.gsec_VoiceTrim_bar {
+    flex: 1;
+    min-width: 2px;
+    border-radius: 2px;
+    background: var(--cpd-color-gray-500);
+}
+
+.gsec_VoiceTrim_bar_on {
+    background: var(--cpd-color-icon-accent-primary);
+}
+
+.gsec_VoiceTrim_slider {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--cpd-space-2x);
+
+    input {
+        width: 100%;
+    }
+}
+
+/* L2-13 */
+.gsec_GifPicker {
+    width: min(560px, 90vw);
+}
+
+.gsec_GifPicker_search,
+.gsec_SearchDialog_query {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: var(--cpd-space-3x);
+}
+
+.gsec_GifPicker_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: var(--cpd-space-2x);
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.gsec_GifPicker_thumb {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background: var(--cpd-color-bg-subtle-secondary);
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.gsec_GifPicker_thumb_selected {
+    border-color: var(--cpd-color-border-interactive-primary);
+}
+
+.gsec_GifPicker_preview {
+    margin-top: var(--cpd-space-3x);
+    text-align: center;
+
+    img {
+        max-width: 100%;
+        max-height: 200px;
+    }
+}
+
+/* L2-09 */
+.gsec_form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cpd-space-3x);
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: var(--cpd-space-1x);
+    }
+
+    textarea {
+        resize: vertical;
+    }
+}
+
+.gsec_ScheduleDialog_mode {
+    padding: var(--cpd-space-3x);
+    border-radius: 8px;
+    background: var(--cpd-color-bg-subtle-secondary);
+}
+
+.gsec_ScheduledList {
+    list-style: none;
+    padding: 0;
+
+    li {
+        padding: var(--cpd-space-2x) 0;
+        border-bottom: 1px solid var(--cpd-color-separator-primary);
+    }
+}
+
+.gsec_ScheduledList_body {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.gsec_ScheduledList_actions {
+    display: flex;
+    gap: var(--cpd-space-4x);
+}
+
+/* L2-14 */
+.gsec_SearchDialog {
+    width: min(640px, 92vw);
+}
+
+.gsec_SearchDialog_filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cpd-space-3x);
+    align-items: flex-end;
+
+    label {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.gsec_SearchDialog_chips {
+    display: flex;
+    gap: var(--cpd-space-1x);
+}
+
+.gsec_SearchDialog_results {
+    list-style: none;
+    padding: 0;
+    max-height: 50vh;
+    overflow-y: auto;
+
+    mark {
+        background: none;
+        font-weight: var(--cpd-font-weight-semibold);
+        color: var(--cpd-color-text-primary);
+    }
+}
+
+.gsec_SearchDialog_result {
+    display: block;
+    width: 100%;
+    text-align: start;
+    padding: var(--cpd-space-2x) 0;
+    border-bottom: 1px solid var(--cpd-color-separator-primary);
+}
+
+/* L2-18 */
+.gsec_ClearHistory_option {
+    margin: var(--cpd-space-3x) 0;
+}
+
+/* L2-19 */
+.gsec_NicknameSection {
+    h2 {
+        font: var(--cpd-font-body-md-semibold);
+        margin: 0 0 var(--cpd-space-2x);
+    }
+}
+
+.gsec_NicknameSection_list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--cpd-space-1x) var(--cpd-space-3x);
+    margin: 0 0 var(--cpd-space-3x);
+
+    dd {
+        margin: 0;
+        word-break: break-all;
+    }
+}
+
+.gsec_NicknameSection_buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cpd-space-2x);
+}
+
+/* GSEC (R-2701): round video plays inline — circle, tap to play / pause, progress ring (all layouts, threads) */
+.gsec_RoundVideoBody {
+    --gsec-round-video-size: 200px;
+
+    display: block;
+    width: var(--gsec-round-video-size);
+    max-width: 100%;
+}
+
+.gsec_RoundVideoBody_circle {
+    position: relative;
+    display: block;
+    width: var(--gsec-round-video-size);
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--cpd-color-bg-subtle-secondary);
+    color: var(--cpd-color-icon-on-solid-primary);
+
+    &:focus-visible {
+        outline: 2px solid var(--cpd-color-border-focused);
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        cursor: default;
+    }
+}
+
+.gsec_RoundVideoBody .gsec_RoundVideoBody_video {
+    position: absolute;
+    inset: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    border-radius: 50%;
+    object-fit: cover;
+    aspect-ratio: auto;
+    background: var(--cpd-color-bg-subtle-secondary);
+}
+
+.gsec_RoundVideoBody_ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: none;
+    stroke-width: 3;
+}
+
+.gsec_RoundVideoBody_track {
+    stroke: transparent;
+}
+
+.gsec_RoundVideoBody_progress {
+    stroke: var(--cpd-color-icon-accent-primary);
+    stroke-linecap: round;
+}
+
+.gsec_RoundVideoBody_playing .gsec_RoundVideoBody_track {
+    stroke: var(--cpd-color-alpha-gray-400);
+}
+
+.gsec_RoundVideoBody_overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cpd-space-1x);
+    pointer-events: none;
+}
+
+.gsec_RoundVideoBody_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 50%);
+
+    svg {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+.gsec_RoundVideoBody_label {
+    padding: 0 var(--cpd-space-2x);
+    border-radius: 999px;
+    background: rgb(0 0 0 / 50%);
+    font: var(--cpd-font-body-xs-medium);
+}
+
+.gsec_RoundVideoBody_loading .gsec_RoundVideoBody_icon {
+    opacity: 0.6;
+}
+
+/* While playing the pause mark shows only on hover / keyboard focus */
+.gsec_RoundVideoBody_pauseHint {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 50%);
+    opacity: 0;
+    transition: opacity 0.15s;
+    pointer-events: none;
+
+    svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+.gsec_RoundVideoBody_circle:hover .gsec_RoundVideoBody_pauseHint,
+.gsec_RoundVideoBody_circle:focus-visible .gsec_RoundVideoBody_pauseHint {
+    opacity: 1;
+}
+
+/* IRC layout lines are low: keep the circle smaller */
+.mx_IRCLayout .gsec_RoundVideoBody {
+    --gsec-round-video-size: 160px;
+}
+
+/* Reply previews / pinned banner: a small static circle */
+.gsec_RoundVideoBody_compact {
+    display: inline-block;
+    border-radius: 50%;
+    overflow: hidden;
+    vertical-align: middle;
+    background: var(--cpd-color-bg-subtle-secondary);
+
+    .gsec_RoundVideoBody_poster {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+}
+
+/* Composer: the round video entry when this browser can't record (the tooltip says why) */
+.gsec_RoundVideo_unavailable {
+    opacity: 0.5;
+}

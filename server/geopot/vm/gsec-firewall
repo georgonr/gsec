@@ -1,0 +1,19 @@
+#!/bin/sh
+# gSec (geopot.eu) vo VM geopod-vm — doplnok k UFW pre Docker (idempotentné, systemd gsec-firewall.service po docker).
+#  1) DOCKER-USER: HTTP stacku (nginx, 10.10.10.104:8080) smie len vstupná brána Caddy 10.10.10.1 — porty publikované
+#     Dockerom idú mimo UFW, ostatné VM na vmbr1 by sa inak dostali priamo na nginx.
+#  2) hairpin pre hovory: klienti dostanú verejnú IP 138.201.57.61 (DNAT na hostiteľovi geohub); vo VM ju treba preložiť:
+#     coturn (host sieť) → LiveKit UDP 7882 a LiveKit (kontajner) → relay coturnu 49160-49259/udp.
+set -eu
+PUB=138.201.57.61; SELF=10.10.10.104; EDGE=10.10.10.1; IF=eth0; LK=172.30.0.249; NET=172.30.0.0/24
+ensure() { # ensure <table> <A|I> <chain> <rule…>
+  t=$1; op=$2; ch=$3; shift 3
+  iptables -w -t "$t" -C "$ch" "$@" 2>/dev/null || iptables -w -t "$t" "-$op" "$ch" "$@"
+}
+iptables -w -t filter -n -L DOCKER-USER >/dev/null 2>&1 || iptables -w -t filter -N DOCKER-USER
+ensure filter I DOCKER-USER -i "$IF" -p tcp -m conntrack --ctorigdst "$SELF" --ctorigdstport 8080 ! -s "$EDGE" \
+  -m comment --comment "gsec: 8080 len z Caddy" -j DROP
+ensure nat A OUTPUT -d "$PUB/32" -p udp --dport 7882 -m comment --comment "gsec: hairpin coturn->livekit" \
+  -j DNAT --to-destination "$LK:7882"
+ensure nat A PREROUTING -s "$NET" -d "$PUB/32" -p udp --dport 49160:49259 -m comment --comment "gsec: hairpin livekit->coturn relay" \
+  -j DNAT --to-destination "$SELF"

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!--noindex-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · gSec</title>
+<meta name="description" content="What data the gSec service processes, what is end-to-end encrypted, what the server sees, how long we keep data and what your rights are.">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://geopot.eu/privacy">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/site.css?v=2702">
+</head>
+<body class="doc">
+<header class="doc-head"><a class="doc-logo" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">gSec</a></header>
+<nav class="doc-nav" aria-label="Legal"><a href="/privacy" aria-current="page">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a><a href="/support">Help &amp; contact</a></nav>
+<main>
+<section id="en" lang="en">
+<h1>Privacy Policy</h1>
+<p class="meta">Effective 22 November 2026 · gSec service (apps for Android, iPhone, Windows, macOS and the web)</p>
+
+<h2 id="en-operator">1. Who processes the data</h2>
+<p>Operator (controller): <strong>MACET, s.r.o., Company ID 35953781, Slovak Republic</strong>. Contact for all privacy questions and requests: <a href="mailto:info@geopot.eu">info@geopot.eu</a>.</p>
+
+<h2 id="en-short">2. In short</h2>
+<ul>
+<li>Direct messages and private groups are <strong>end-to-end encrypted</strong>. The server cannot see their content.</li>
+<li>The server <strong>does see metadata</strong>: who you are, which rooms you are in, with whom and when you communicate, and from which IP address. gSec is <strong>not an anonymous service</strong>.</li>
+<li>Everything runs on <strong>our own server in the EU</strong>. Third parties only receive technical data needed to deliver notifications (Google, Apple) and, at sign-up, to protect against bots (hCaptcha), never message content.</li>
+<li>No ads, analytics, tracking or crash reporting. We do not sell data.</li>
+<li>Anyone <strong>aged 18 or over</strong> can create an account. The member list cannot be browsed or searched; others can find you only by your <strong>exact account name</strong>.</li>
+</ul>
+
+<h2 id="en-e2ee">3. What is end-to-end encrypted and what the server sees</h2>
+<p><strong>End-to-end encrypted</strong> (only the participants' devices hold the keys): message text, replies and edits, files, images, videos and voice messages in direct messages and private groups. Calls in these rooms are end-to-end encrypted as well. If you turn on key backup, the server stores your keys encrypted with your recovery key, which the server does not know.</p>
+<p><strong>Not end-to-end encrypted</strong>, visible to the server:</p>
+<ul>
+<li>the content of <strong>public channels</strong> (channels are unencrypted by default so new members can read the history; the creator can turn encryption on);</li>
+<li>room name, topic and avatar, member list, invites, joins and leaves, permissions;</li>
+<li>your display name and avatar;</li>
+<li>who sent an event to which room and when, the size of encrypted messages and files, read receipts, typing indicators and <strong>reactions</strong> (emoji on a message);</li>
+<li>your IP address and device type when you connect.</li>
+</ul>
+<p>All communication with the server is additionally encrypted in transit (TLS).</p>
+
+<h2 id="en-data">4. What data we process and why</h2>
+<ul>
+<li><strong>Account:</strong> username, display name, avatar (if you set one), password only as a secure hash, e-mail only if you add one, your devices and sessions. Purpose: providing the service.</li>
+<li><strong>Content:</strong> messages and files you send (in encrypted rooms only in encrypted form). Purpose: delivering them to the other participants.</li>
+<li><strong>Technical data:</strong> IP address, device type and last-seen time per device, server logs. Purpose: operating and securing the service, preventing abuse.</li>
+<li><strong>Calls:</strong> the call server (LiveKit) sees who joined a call, when, and from which IP address.</li>
+<li><strong>Reports:</strong> if you report a message or room (or a user), we store who reported what, when, and the reason you write. The administrator cannot see the content of encrypted messages, only what you write in the report.</li>
+<li><strong>Push notifications:</strong> a device identifier for delivering notifications (push token), see section 5.</li>
+<li><strong>Sign-up:</strong> when you create an account, the hCaptcha check (IP address, browser and device data, how you interact with the check), see section 5, and a record that you accepted the Terms of Use. Purpose: protecting against automated account creation.</li>
+</ul>
+<p><strong>Location</strong> only when you send it to a chat yourself or start live sharing (15 or 60 minutes, can be stopped at any time). Only the people in the chat receive it; in encrypted chats it is end-to-end encrypted, in public channels the server can read it too. Location is never determined in the background without active sharing. Map data (OpenStreetMap via the OpenFreeMap service) is fetched by our server, so the map provider does not see your IP address or location.</p>
+<p><strong>Disappearing messages and screen protection:</strong> the chat setting is stored on the server as part of the chat. With disappearing messages the server deletes messages after the chosen time and the gSec apps stop showing them. If screen protection is on and someone takes a screenshot, a notice with their name is sent to the chat.</p>
+<p>We do not process your phone contacts, advertising ID or app usage data.</p>
+<p><strong>Legal basis:</strong> performance of a contract, i.e. providing the service you requested by registering (Art. 6(1)(b) GDPR); for technical logs, the hCaptcha check at sign-up and handling reports, our legitimate interest in keeping the service secure and preventing abuse (Art. 6(1)(f) GDPR); and compliance with legal obligations (Art. 6(1)(c) GDPR).</p>
+
+<h2 id="en-where">5. Where the data is and who else receives it</h2>
+<p>The data is stored on the operator's server: Hetzner Online GmbH, data centre in Helsinki, Finland (EU). Hetzner operates the hardware as a processor and has no access to the content.</p>
+<p><strong>Notifications:</strong> our server sends the delivery service only the <strong>event and room identifiers and the unread count</strong>, never the text or the sender. The app then fetches the message from our server and decrypts it on the device. On Android, notifications are delivered by <strong>Google (Firebase Cloud Messaging)</strong>, on iPhone by <strong>Apple (Apple Push Notification service)</strong>. These companies therefore see your device's push token, the time of the notification and those identifiers, and may process them outside the EU under their own contractual safeguards. The app uses no other Google or Apple services (no analytics, no crash reporting).</p>
+<p><strong>Sign-up protection (hCaptcha):</strong> the sign-up page is protected against automated account creation by the hCaptcha service of <strong>Intuition Machines, Inc.</strong> (USA), which acts as our processor. At sign-up it processes your IP address, browser and device data (such as browser type and operating system) and how you interact with the check (mouse movements, touches, key presses) to tell humans from bots. The data may be transferred to the USA under the EU-U.S. Data Privacy Framework and standard contractual clauses. hCaptcha is used only when creating a new account (on the sign-up page, also when you open it from the app), not during normal use. hCaptcha privacy policy: <a href="https://www.hcaptcha.com/privacy">hcaptcha.com/privacy</a>.</p>
+<p>We do not share data with any other third party, except where required by law.</p>
+
+<h2 id="en-retention">6. How long we keep data</h2>
+<ul>
+<li><strong>Account:</strong> until you delete it.</li>
+<li><strong>Messages and files:</strong> until you delete them or the room is removed. Messages already delivered to others stay in their conversations.</li>
+<li><strong>IP address and device type:</strong> at most 28 days per device. Server logs are size-limited and continuously overwritten.</li>
+<li><strong>Reports</strong> and the record of how they were handled: as long as needed to protect the service.</li>
+<li><strong>Backups:</strong> the server is backed up daily. Backups are encrypted (AES-256), stored with the same provider in the EU and deleted on a rolling basis: daily backups after 7 days, weekly after 4 weeks, monthly after 6 months. Deleted data therefore disappears from backups <strong>within 6 months</strong> at the latest. Backups are used only to restore the service after a failure.</li>
+</ul>
+
+<h2 id="en-delete">7. Deleting your account</h2>
+<p>You can delete your account yourself in the app or on the web, or ask us by e-mail at <a href="mailto:info@geopot.eu">info@geopot.eu</a> without signing in. Steps and what gets deleted: <a href="/delete-account">geopot.eu/delete-account</a>.</p>
+
+<h2 id="en-rights">8. Your rights</h2>
+<p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and the right to object. To exercise them, e-mail <a href="mailto:info@geopot.eu">info@geopot.eu</a>. So that we do not hand your data to someone else, we may ask you to confirm that the account is yours (for example in the app). We reply without undue delay and within one month at the latest. You also have the right to lodge a complaint with a supervisory authority; in Slovakia this is the Office for Personal Data Protection (<a href="https://dataprotection.gov.sk">dataprotection.gov.sk</a>).</p>
+
+<h2 id="en-age">9. Age and access</h2>
+<p>gSec is intended for people aged 18 and over. Anyone aged 18 or over can create an account and confirms this at sign-up together with accepting the Terms of Use. If we learn that an account belongs to a younger person, we close it.</p>
+
+<h2 id="en-cookies">10. Cookies and browser storage</h2>
+<p>The web app keeps your sign-in and encryption keys in your browser's storage, and the sign-in page uses a strictly necessary session cookie. On the sign-up page, hCaptcha may use strictly necessary cookies to protect against bots. We use no advertising or analytics cookies. This website only remembers your chosen language in your browser.</p>
+
+<h2 id="en-changes">11. Changes</h2>
+<p>We will announce material changes to this policy in advance in the app or on this page.</p>
+</section>
+</main>
+<footer class="doc-foot">MACET, s.r.o. · <a href="mailto:info@geopot.eu">info@geopot.eu</a> · <a href="/docs/en/">Documentation</a> · © 2026 gSec</footer>
+</body>
+</html>

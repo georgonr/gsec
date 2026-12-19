@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GSEC (D80, D84): message search strings added by the gsec fork (not managed by Localazy). -->
+<resources>
+    <string name="gsec_search_indexing">Older messages are still being indexed – some results may be missing.</string>
+    <!-- D84: Chats tab of the search screen when no chat name matches (upstream showed the Messages empty state) -->
+    <string name="gsec_search_no_chats_title">No chat with this name</string>
+    <string name="gsec_search_no_chats_message">No chat is called “%1$s”. The words may be in your messages.</string>
+    <string name="gsec_search_in_messages">Search in messages</string>
+    <!-- D99: LoRa entry on the home screen; b71 (nav): the label of the "LoRa" tab -->
+    <!-- GSEC (LORA-CORE) -->
+    <string name="gsec_home_lora">LoRa</string>
+</resources>

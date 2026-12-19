@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GSEC (NAV b71): the home screen as on iPhone b20 — bottom bar, "+" menu and the "Channels" tab (not managed by Localazy). -->
+<resources>
+    <string name="gsec_home_tab_chats">Chats</string>
+    <string name="gsec_home_tab_channels">Channels</string>
+    <string name="gsec_home_add">Add</string>
+    <string name="gsec_home_add_chat">New chat</string>
+    <string name="gsec_home_add_group">New group</string>
+    <string name="gsec_home_add_channel">New channel</string>
+    <string name="gsec_home_add_community">New community</string>
+    <string name="gsec_channels_tab_communities">Communities</string>
+    <string name="gsec_channels_tab_channels">Channels</string>
+    <string name="gsec_channels_tab_channels_footer">A community\'s channels are inside the community.</string>
+    <string name="gsec_channels_tab_empty">You are not in any channel or community yet.</string>
+    <string name="gsec_channels_tab_unread">Unread</string>
+</resources>
