@@ -1,0 +1,3 @@
+# brand-check.py: paths that may name the old brand (regex on the reported path)
+# rewrite rules from the old names to gSec (the tool must name what it replaces; nothing shown to users)
+server/geopot/rebrand\.py$

@@ -6,7 +6,7 @@
     <string name="gsec_about_delete_account">Delete account</string>
     <string name="gsec_about_contact">Contact: info@geopot.eu</string>
     <!-- GSEC (D99): copyright shown in About (licence texts and upstream copyright headers are unchanged) -->
-    <string name="gsec_about_copyright" translatable="false">© 2026 GEOPOT</string>
+    <string name="gsec_about_copyright" translatable="false">© 2026 gSec</string>
     <!-- GSEC (R-2701-UX, C/H): help in the app — the pages live on geopot.eu/docs -->
     <string name="gsec_help">Help</string>
     <string name="gsec_help_docs">Documentation</string>

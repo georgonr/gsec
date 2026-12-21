@@ -225,7 +225,7 @@ exports[`<MatrixChat /> > Multi-tab lockout > waits for other tab to stop during
         GitHub
       </a>
       <span>
-        © 2026 GEOPOT
+        © 2026 gSec
       </span>
     </footer>
   </div>
@@ -494,7 +494,7 @@ exports[`<MatrixChat /> > with a soft-logged-out session > should show the soft-
         GitHub
       </a>
       <span>
-        © 2026 GEOPOT
+        © 2026 gSec
       </span>
     </footer>
   </div>

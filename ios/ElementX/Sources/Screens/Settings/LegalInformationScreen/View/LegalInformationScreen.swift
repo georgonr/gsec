@@ -25,7 +25,7 @@ struct LegalInformationScreen: View {
                 // GSEC (D87): the legal pages live on geopot.eu (AppSettings keeps app.geopot.eu/*.html for the OAuth client
                 // metadata, MAS wants them on the client_uri host; those addresses redirect here).
                 // GSEC (D99): gsec's own copyright line
-                ListRow(label: .plain(title: L10n.commonCopyright, description: "© 2026 GEOPOT"),
+                ListRow(label: .plain(title: L10n.commonCopyright, description: "© 2026 gSec"),
                         kind: .button { openURL(Self.gsecTerms) })
                 ListRow(label: .plain(title: L10n.commonAcceptableUsePolicy),
                         kind: .button { openURL(Self.gsecTerms) })

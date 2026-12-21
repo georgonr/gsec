@@ -6,4 +6,4 @@ Please see LICENSE files in the repository root for full details.
 */
 
 /** GSEC (D99): gsec's own copyright line, shown in Help & About and in the footer of the sign-in screens. */
-export const GSEC_COPYRIGHT = "© 2026 GEOPOT"; // D115 (GT → GEOPOT)
+export const GSEC_COPYRIGHT = "© 2026 gSec"; // D115; the footer names the product, never the company in capitals

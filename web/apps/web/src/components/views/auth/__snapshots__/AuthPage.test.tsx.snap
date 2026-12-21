@@ -47,7 +47,7 @@ exports[`<AuthPage /> > should match snapshot 1`] = `
         GitHub
       </a>
       <span>
-        © 2026 GEOPOT
+        © 2026 gSec
       </span>
     </footer>
   </div>
