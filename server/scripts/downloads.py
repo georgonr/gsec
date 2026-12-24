@@ -128,8 +128,8 @@ TRADEMARKS = ("Apple, the Apple logo and App Store are trademarks of Apple Inc.,
 
 # ------------------------------------------------------------------ page
 LOGO = ('<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b0f17"/>'
-        '<rect x="12" y="14" width="7" height="36" rx="3.5" fill="#1aa3e0"/><rect x="23" y="20" width="7" height="24" rx="3.5" fill="#e6e8eb"/>'
-        '<rect x="34" y="25" width="7" height="14" rx="3.5" fill="#8a919c"/><rect x="45" y="29" width="7" height="6" rx="3" fill="#5b616b"/></svg>')
+        '<rect x="45" y="14" width="7" height="36" rx="3.5" fill="#1aa3e0"/><rect x="34" y="20" width="7" height="24" rx="3.5" fill="#e6e8eb"/>'
+        '<rect x="23" y="25" width="7" height="14" rx="3.5" fill="#8a919c"/><rect x="12" y="29" width="7" height="6" rx="3" fill="#5b616b"/></svg>')
 
 HOWTO = {
     "android": ("Open the downloaded file. If Android asks, allow your browser to <b>install unknown apps</b> "
